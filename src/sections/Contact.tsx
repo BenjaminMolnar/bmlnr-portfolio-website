@@ -1,0 +1,116 @@
+import { useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Section } from '../components/layout/Section';
+import { Container } from '../components/layout/Container';
+import { Eyebrow } from '../components/ui/Eyebrow';
+import { Field } from '../components/ui/Field';
+import { Button } from '../components/ui/Button';
+import styles from './Contact.module.css';
+
+type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTACT_EMAIL = 'molnarbenjamin1@gmail.com';
+
+export function Contact() {
+  const { t } = useTranslation();
+  const [status, setStatus] = useState<FormStatus>('idle');
+  const [values, setValues] = useState({ name: '', email: '', message: '' });
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const validate = () => {
+    const next: Record<string, string> = {};
+    if (!values.name.trim()) next.name = 'required';
+    if (!EMAIL_RE.test(values.email)) next.email = 'invalid';
+    if (values.message.trim().length < 10) next.message = 'tooShort';
+    setErrors(next);
+    return Object.keys(next).length === 0;
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    const honeypot = (form.elements.namedItem('botcheck') as HTMLInputElement).value;
+    if (honeypot) return;
+
+    if (!validate()) return;
+
+    setStatus('submitting');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          ...values,
+          botcheck: '',
+        }),
+      });
+
+      if (!response.ok) throw new Error('submit failed');
+
+      setStatus('success');
+      setValues({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  return (
+    <Section id="contact" alt>
+      <Container>
+        <Eyebrow>{t('contact.eyebrow')}</Eyebrow>
+        <h2 className="t-heading-xl">{t('contact.title')}</h2>
+
+        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+          <input type="text" name="botcheck" className={styles.honeypot} tabIndex={-1} autoComplete="off" />
+
+          <Field
+            label={t('contact.form.name')}
+            name="name"
+            value={values.name}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              setValues((v) => ({ ...v, name: e.target.value }))
+            }
+          />
+          <Field
+            label={t('contact.form.email')}
+            name="email"
+            type="email"
+            value={values.email}
+            onChange={(e: ChangeEvent<HTMLInputElement>) =>
+              setValues((v) => ({ ...v, email: e.target.value }))
+            }
+          />
+          <Field
+            label={t('contact.form.message')}
+            name="message"
+            as="textarea"
+            rows={5}
+            value={values.message}
+            onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+              setValues((v) => ({ ...v, message: e.target.value }))
+            }
+          />
+
+          <Button disabled={status === 'submitting'}>
+            {status === 'submitting' ? t('contact.form.sending') : t('contact.form.submit')}
+          </Button>
+
+          {status === 'success' && <p className="t-body-s">{t('contact.form.success')}</p>}
+          {status === 'error' && <p className="t-body-s">{t('contact.form.error')}</p>}
+          {Object.keys(errors).length > 0 && (
+            <p className="t-body-s">{Object.values(errors).join(', ')}</p>
+          )}
+
+          <a href={`mailto:${CONTACT_EMAIL}`} className="t-mono-m">
+            {CONTACT_EMAIL}
+          </a>
+        </form>
+      </Container>
+    </Section>
+  );
+}

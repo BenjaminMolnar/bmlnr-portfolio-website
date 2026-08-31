@@ -1,0 +1,8 @@
+.section {
+  background: var(--bg-base);
+  padding: var(--s-120) 0;
+}
+
+.alt {
+  background: var(--bg-alt);
+}
