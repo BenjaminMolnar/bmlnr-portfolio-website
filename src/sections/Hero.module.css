@@ -1,0 +1,54 @@
+.hero {
+  padding-top: var(--s-80);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-24);
+  max-width: 720px;
+}
+
+.status {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-8) var(--s-16);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  color: var(--text-2);
+}
+
+.status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+.role {
+  color: var(--accent-light);
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--accent-light);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+.lead {
+  color: var(--text-2);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s-16);
+  margin-top: var(--s-8);
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}

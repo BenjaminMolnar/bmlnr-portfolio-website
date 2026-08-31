@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "Domov",
+    "about": "O mne",
+    "projects": "Projekty",
+    "contact": "Kontakt"
+  },
+  "hero": {
+    "status": "Otvorený novým príležitostiam",
+    "roles": ["Full-stack vývojár", "Frontend vývojár", "Data Science"],
+    "lead": "Tvorím webové aplikácie od začiatku do konca.",
+    "cta": {
+      "projects": "Pozrieť projekty",
+      "cv": "Stiahnuť životopis"
+    }
+  },
+  "about": {
+    "eyebrow": "01 — O mne",
+    "title": "O mne"
+  },
+  "projects": {
+    "eyebrow": "02 — Projekty",
+    "title": "Projekty"
+  },
+  "contact": {
+    "eyebrow": "03 — Kontakt",
+    "title": "Poďme spolu niečo vytvoriť",
+    "form": {
+      "name": "Meno",
+      "email": "E-mail",
+      "message": "Správa",
+      "submit": "Odoslať správu",
+      "sending": "Odosielam…",
+      "success": "Správa bola odoslaná, ozvem sa čoskoro.",
+      "error": "Niečo sa pokazilo, skús to prosím znova."
+    }
+  },
+  "footer": {
+    "rights": "Všetky práva vyhradené."
+  },
+  "notFound": {
+    "title": "Stránka sa nenašla",
+    "back": "Späť domov"
+  }
+}

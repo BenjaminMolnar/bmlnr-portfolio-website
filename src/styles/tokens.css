@@ -1,0 +1,59 @@
+:root {
+  /* pozadia — od najtmavšieho po najsvetlejší povrch */
+  --bg-base:      #10192B;  /* stránka, nepárne sekcie */
+  --bg-alt:       #162035;  /* párne sekcie */
+  --bg-surface:   #1B2740;  /* karty, navbar */
+  --bg-raised:    #24314E;  /* inputy, chipy, miesta na obrázky */
+
+  --border:       #2E3D5E;
+  --border-soft:  rgba(255,255,255,0.06);
+  --border-nav:   rgba(255,255,255,0.08);
+
+  /* akcent */
+  --accent:       #3B82F6;
+  --accent-light: #7DB3FF;
+  --accent-deep:  #1D4ED8;
+  --accent-tint:  rgba(59,130,246,0.18);   /* pozadie tagov */
+
+  /* text */
+  --text:         #EAF0F8;
+  --text-2:       #A9B8D0;
+  --text-muted:   #7C8DAB;
+  --text-on-accent: #FFFFFF;
+
+  /* zaoblenie */
+  --r-lg:   26px;   /* karty, navbar, veľké kontajnery */
+  --r-md:   20px;   /* obrázky, screenshoty */
+  --r-sm:   14px;   /* tlačidlá, inputy */
+  --r-pill: 999px;  /* tagy, chipy */
+
+  /* spacing */
+  --s-4: 4px;  --s-8: 8px;   --s-12: 12px; --s-16: 16px;
+  --s-20: 20px; --s-24: 24px; --s-32: 32px; --s-40: 40px;
+  --s-48: 48px; --s-64: 64px; --s-80: 80px; --s-120: 120px;
+
+  /* layout */
+  --container: 1160px;
+  --nav-width: 1000px;
+  --nav-top:   24px;
+
+  /* fonty */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
+}
+
+/* Typografický rebríček — desktopové veľkosti, veľké nadpisy škálujú cez clamp() */
+.t-display-xl { font: 600 76px/84px var(--font-sans); letter-spacing: -0.02em; font-size: clamp(40px, 5.3vw, 76px); }
+.t-display-l  { font: 600 56px/64px var(--font-sans); letter-spacing: -0.015em; }
+.t-heading-xl { font: 600 44px/52px var(--font-sans); letter-spacing: -0.01em; font-size: clamp(30px, 3.1vw, 44px); }
+.t-heading-l  { font: 600 32px/40px var(--font-sans); letter-spacing: -0.005em; }
+.t-heading-m  { font: 600 24px/32px var(--font-sans); letter-spacing: -0.003em; }
+.t-heading-s  { font: 600 18px/26px var(--font-sans); }
+.t-body-l     { font: 400 18px/30px var(--font-sans); }
+.t-body-m     { font: 400 16px/26px var(--font-sans); }
+.t-body-s     { font: 400 14px/22px var(--font-sans); }
+.t-label-m    { font: 500 15px/20px var(--font-sans); }
+.t-label-s    { font: 500 13px/18px var(--font-sans); }
+.t-mono-m     { font: 500 15px/22px var(--font-mono); letter-spacing: 0.01em; }
+.t-mono-s     { font: 500 13px/18px var(--font-mono); letter-spacing: 0.02em; }
+.t-eyebrow    { font: 500 12px/16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; }

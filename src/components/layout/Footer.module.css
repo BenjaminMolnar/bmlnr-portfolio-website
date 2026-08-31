@@ -1,0 +1,6 @@
+.footer {
+  background: var(--bg-base);
+  border-top: 1px solid var(--border-soft);
+  padding: var(--s-32) 0;
+  color: var(--text-muted);
+}
