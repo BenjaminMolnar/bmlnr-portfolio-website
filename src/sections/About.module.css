@@ -1,0 +1,90 @@
+.top {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: var(--s-24);
+  margin-top: var(--s-40);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  object-fit: cover;
+  border-radius: var(--r-md);
+}
+
+.introText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  margin-top: var(--s-16);
+  color: var(--text-2);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-24);
+  margin-top: var(--s-24);
+}
+
+.educationList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-20);
+  margin-top: var(--s-20);
+}
+
+.educationItem {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: var(--s-16);
+  align-items: start;
+  color: var(--text-2);
+}
+
+.educationBar {
+  width: 2px;
+  align-self: stretch;
+  background: var(--accent);
+  border-radius: var(--r-pill);
+}
+
+.languageList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-20);
+  margin-top: var(--s-20);
+}
+
+.note {
+  margin-top: var(--s-16);
+  color: var(--text-muted);
+}
+
+.subsection {
+  margin-top: var(--s-20);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+  margin-top: var(--s-16);
+}
+
+.groupLabel {
+  margin-top: var(--s-16);
+  color: var(--text-muted);
+}
+
+.groupLabel:first-of-type {
+  margin-top: var(--s-20);
+}
+
+@media (max-width: 900px) {
+  .top,
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

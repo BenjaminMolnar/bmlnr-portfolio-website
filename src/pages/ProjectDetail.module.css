@@ -1,0 +1,158 @@
+.page {
+  padding-top: var(--s-120);
+  padding-bottom: var(--s-80);
+}
+
+.back {
+  display: inline-flex;
+  color: var(--text-2);
+  margin-bottom: var(--s-32);
+  transition: color 0.15s ease;
+}
+
+.back:hover {
+  color: var(--text);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  gap: var(--s-32);
+  margin: var(--s-32) 0;
+}
+
+.metaField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.metaField dt {
+  color: var(--accent-light);
+}
+
+.metaField dd {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.lead {
+  max-width: 68ch;
+  color: var(--text-2);
+  margin-bottom: var(--s-24);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+  margin-bottom: var(--s-24);
+}
+
+.actions {
+  display: flex;
+  gap: var(--s-16);
+  margin-bottom: var(--s-40);
+}
+
+.cover {
+  width: 100%;
+  border-radius: var(--r-md);
+  margin-bottom: var(--s-64);
+}
+
+.section {
+  margin-bottom: var(--s-64);
+}
+
+.glance {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  margin-top: var(--s-24);
+  max-width: 68ch;
+}
+
+.glanceRow {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: var(--s-16);
+}
+
+.glanceRow dt {
+  color: var(--text);
+}
+
+.glanceRow dd {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.block {
+  margin-top: var(--s-40);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  max-width: 68ch;
+}
+
+.block p {
+  color: var(--text-2);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--s-24);
+  margin-top: var(--s-24);
+}
+
+.galleryItem img {
+  width: 100%;
+  border-radius: var(--r-md);
+  margin-bottom: var(--s-8);
+}
+
+.galleryItem figcaption {
+  color: var(--text-muted);
+}
+
+.nextWrap {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--s-40);
+}
+
+.nextProject {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-24) var(--s-48);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  text-align: center;
+  transition: border-color 0.15s ease;
+}
+
+.nextProject:hover {
+  border-color: var(--accent-light);
+}
+
+.nextProject span:first-child {
+  color: var(--text-muted);
+}
+
+.nextProject span:last-child {
+  color: var(--text);
+}
+
+@media (max-width: 640px) {
+  .meta {
+    grid-template-columns: repeat(2, auto);
+  }
+
+  .nextProject {
+    padding: var(--s-20) var(--s-24);
+  }
+}
