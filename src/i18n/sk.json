@@ -62,11 +62,11 @@
     },
     "gemer-grand-slam": {
       "title": "Gemer Grand Slam",
-      "summary": "Full-stack platforma pre medzinárodný amatérsky tenisový okruh v historickom regióne Gemer na slovensko-maďarskom pomedzí. Verejné výsledky a rebríčky, samoobslužná registrácia hráčov a administrácia, cez ktorú organizátori vedú turnaje.",
+      "summary": "Full-stack platforma pre medzinárodný amatérsky tenisový okruh v historickom regióne Gemer na slovensko-maďarskom pomedzí. Verejné výsledky, rebríčky a pavúky, a administrácia, cez ktorú organizátori vedú turnaje.",
       "role": "Dizajn a full-stack",
       "timeline": "2026 — súčasnosť",
       "team": "Samostatný projekt",
-      "lead": "Turnajová platforma pre medzinárodný amatérsky tenisový okruh v regióne Gemer. Hráči sa registrujú sami, diváci sledujú výsledky a rebríčky priebežne a organizátori vedú celý turnaj cez administráciu namiesto skupinového chatu.",
+      "lead": "Turnajová platforma pre medzinárodný amatérsky tenisový okruh v regióne Gemer. Diváci si môžu pozrieť výsledky a rebríčky, keď sú zverejnené po turnaji, a organizátori vedú celý turnaj cez administráciu namiesto facebookovej stránky.",
       "atAGlance": [
         { "label": "Frontend", "value": "React 19 · TypeScript · Vite · Tailwind CSS · React Router · TanStack Query · i18next" },
         { "label": "Backend", "value": "Java 21 · Spring Boot 3.5 · Spring Data JPA · Flyway · Bean Validation" },
@@ -78,19 +78,19 @@
           {
             "heading": "Problém",
             "body": [
-              "Amatérsky okruh rozložený medzi dve krajiny nemá ako udržať všetkých v obraze. Pavúky a výsledky žijú v skupinovom chate, rebríčky sa prepočítavajú ručne a hráč, ktorý sa chce prihlásiť, musí nájsť správneho človeka a spýtať sa. Kto nie je priamo na mieste, nevie nič až do konca turnaja."
+              "Amatérsky okruh rozložený medzi dve krajiny nemal žiadne vyhradené miesto, kde by boli všetci v obraze. Pavúky a výsledky sa zverejňovali cez facebookovú stránku organizácie a rebríčky sa prepočítavali ručne. Kto nebol priamo na mieste, nevedel nič až do konca turnaja."
             ]
           },
           {
             "heading": "Čo som vytvoril",
             "body": [
-              "Verejná stránka, kde ktokoľvek sleduje výsledky a rebríčky okruhu, samoobslužná registrácia, cez ktorú sa hráči prihlasujú na turnaje sami, a administrácia, kde organizátori spravujú turnaje, pavúky a výsledky. API je zdokumentované cez Swagger a celý stack — databáza, backend, frontend — sa spúšťa jedným Docker Compose súborom."
+              "Verejná stránka, kde ktokoľvek nájde výsledky, profily hráčov, turnajové pavúky a fotogalériu okruhu, a administrátorský účet, cez ktorý organizátori spravujú turnaje, zapisujú výsledky a aktualizujú galériu. Súčasťou je aj automatický losovací systém, ktorý generuje spravodlivé pavúky pre dvojhry aj štvorhry."
             ]
           },
           {
             "heading": "Ako to funguje",
             "body": [
-              "React frontend komunikuje so Spring Boot REST API. Serverový stav rieši TanStack Query namiesto ručného fetchovania, čím sa cachovanie a obnovovanie dát dostáva von z komponentov. Dáta sú v PostgreSQL cez Spring Data JPA, schéma je verzovaná Flyway migráciami, takže databázu viem kedykoľvek postaviť odznova. Vstupy sa kontrolujú cez Bean Validation ešte pred servisnou vrstvou. Repozitár je rozdelený na backend/ a frontend/, backend je členený podľa domény, nie podľa technických vrstiev."
+              "React frontend komunikuje so Spring Boot REST API, zdokumentovaným cez Swagger. Serverový stav rieši TanStack Query namiesto ručného fetchovania, čím sa cachovanie a obnovovanie dát dostáva von z komponentov. Dáta sú v PostgreSQL cez Spring Data JPA, schéma je verzovaná Flyway migráciami, takže databázu viem kedykoľvek postaviť odznova. Vstupy sa kontrolujú cez Bean Validation ešte pred servisnou vrstvou. Repozitár je rozdelený na backend/ a frontend/, backend je členený podľa domény, nie podľa technických vrstiev, a celý stack sa spúšťa jedným Docker Compose súborom. V pláne je projekt ďalej rozvíjať tak, aby sa dal znovupoužiť aj inými organizátormi turnajov — v budúcnosti ako SaaS produkt, nie len jednorazová stránka."
             ]
           },
           {
@@ -109,7 +109,7 @@
       "role": "Dizajn a vývoj",
       "timeline": "2026",
       "team": "Samostatne, pre klienta",
-      "lead": "Prezentačná stránka pre rodinnú elektrikársku firmu. Cieľom nie sú kliky ani registrácie — cieľom je telefonát. Celá stránka je poskladaná tak, aby bol tento jeden krok čo najjednoduchší.",
+      "lead": "Prezentačná stránka pre rodinnú elektrikársku firmu. Cieľom je zviditeľnenie — aby si na J-Elkor spomenul každý, kto v okolí Rožňavy potrebuje elektrikárske služby.",
       "atAGlance": [
         { "label": "Frontend", "value": "React · TypeScript · Vite · React Router · Tailwind CSS" },
         { "label": "Forms", "value": "Web3Forms" },
@@ -121,25 +121,25 @@
           {
             "heading": "Problém",
             "body": [
-              "Firma má za sebou tridsať rokov práce a žiadnu webstránku. Zákazníci sa k nim dostávajú cez odporúčania, čo funguje lokálne, ale ďalej sa to nešíri. Potrebovali niečo, čo ukáže, čo robia, doloží ich kvalifikáciu a spraví z telefonátu jeden klik — nie stránku plnú formulárov, nie e-shop a hlavne nič, čo treba spravovať."
+              "Firma má za sebou tridsať rokov práce a žiadnu webstránku. Zákazníci sa k nim dostávajú cez odporúčania, čo funguje lokálne, ale ďalej sa to nešíri. Potrebovali niečo, čo ukáže, čo robia, doloží ich kvalifikáciu a uľahčí kontakt — jednoduchú, nenáročnú prezentáciu namiesto zložitej stránky s viac súčiastkami, než firma potrebuje."
             ]
           },
           {
             "heading": "Čo som vytvoril",
             "body": [
-              "Jedna scrollujúca stránka so šiestimi službami, krátkou históriou firmy, galériou realizácií a pätičkou so všetkými údajmi. Každá služba má navyše vlastnú podstránku na /sluzby/:slug s vlastnou galériou a výzvou na kontakt. Tlačidlo na zavolanie otvorí modálne okno s číslom ako tel: odkazom — na mobile jeden klik vytočí — a s tlačidlom na skopírovanie ako záložnou cestou pre desktop, kde tel: odkazy často nikam nevedú. Formulár odosiela cez Web3Forms priamo majiteľovi do schránky."
+              "Jedna scrollujúca stránka so šiestimi službami, krátkou históriou firmy, galériou realizácií a pätičkou so všetkými údajmi. Každá služba má navyše vlastnú podstránku na /sluzby/:slug s vlastnou galériou a výzvou na kontakt. Tlačidlo na zavolanie otvorí modálne okno s číslom ako tel: odkazom — na mobile môžeme jedným klikom hneď zavolať firme — a s tlačidlom na skopírovanie ako záložnou cestou pre desktop, kde tel: odkazy často nikam nevedú. Formulár odosiela cez Web3Forms priamo majiteľovi do schránky."
             ]
           },
           {
             "heading": "Ako to funguje",
             "body": [
-              "Statická React aplikácia bez backendu a bez databázy. Obsah je v repozitári ako typované konštanty, takže zmena ceny alebo služby znamená upraviť súbor a pushnúť. Šesť podstránok služieb zdieľa jeden layoutový komponent a líšia sa len dátami. Navigácia na hlavnej stránke používa scroll-spy — aktívna sekcia sa zisťuje cez IntersectionObserver a označuje zeleným pásikom pod položkou menu. Firemná farba a typografia sú nastavené raz v Tailwind configu, takže sa dá celý web prefarbiť z jedného miesta."
+              "Statická React aplikácia bez backendu a bez databázy. Obsah je v repozitári ako typované konštanty, takže zmena služby znamená upraviť súbor a pushnúť. Šesť podstránok služieb je rozdelených do troch rozložení namiesto jedného zdieľaného komponentu — Elektroinštalácie a Výkopové práce zdieľajú jednu štruktúru, Bleskozvody a NN prípojky ďalšiu a Zabezpečovacie systémy a Vrátniky tretiu, zdokumentované v samostatnej dizajnovej špecifikácii. Navigácia na hlavnej stránke používa scroll-spy — aktívna sekcia sa zisťuje cez IntersectionObserver a označuje zeleným pásikom pod položkou menu. Firemná farba a typografia sú nastavené raz v Tailwind configu, takže sa dá celý web prefarbiť z jedného miesta."
             ]
           },
           {
             "heading": "Čo som sa naučil",
             "body": [
-              "Zaujímavý problém tu nebol technický. Stránka remeselníckej firmy má jednu úlohu — dostať človeka k telefonátu — a každé rozhodnutie sa muselo merať týmto. Modálne okno na zavolanie je najlepší príklad: samotný tel: odkaz funguje na telefóne a na desktope potichu nespraví nič, takže potreboval záložné tlačidlo na skopírovanie čísla. Žiadna detekcia zariadenia, žiadne vetvenie v JavaScripte — len dve možnosti vedľa seba, kde každá pokrýva to, čo druhej chýba."
+              "Zaujímavý problém tu nebol technický. Stránka elektrikárskej firmy má jednu úlohu — dostať človeka k telefonátu — a každé rozhodnutie sa muselo merať týmto. Modálne okno na zavolanie je najlepší príklad: samotný tel: odkaz funguje na telefóne a na desktope potichu nespraví nič, takže potreboval záložné tlačidlo na skopírovanie čísla. Žiadna detekcia zariadenia, žiadne vetvenie v JavaScripte — len dve možnosti vedľa seba, kde každá pokrýva to, čo druhej chýba."
             ]
           }
         ]
@@ -196,8 +196,8 @@
             "heading": "Čo som sa naučil",
             "body": [
               "Výsledkom nie je tých 99 %. Výsledkom je rozdiel medzi datasetmi.",
-              "Model, ktorý dosiahne 99 % na jednom korpuse a 75 % na druhom, sa nenaučil, ako znie Parkinsonova choroba — naučil sa, ako znie konkrétna nahrávacia miestnosť, mikrofón a jazyk. SHAP grafy to robia viditeľným: pri zmene datasetu sa model potichu začne opierať o úplne inú sadu príznakov. Samotné číslo presnosti na to neupozorní nijako. Uvidíš to až vtedy, keď model otestuješ inde.",
-              "Zmenilo mi to spôsob, akým čítam výsledky. Jedno vysoké skóre na jednom datasete je pre medicínsku aplikáciu takmer bezcenné, lebo tam model narazí na nahrávky z podmienok, aké nikdy nevidel. Poctivý záver práce preto nebol „strojové učenie deteguje Parkinsonovu chorobu\", ale „vie to, za podmienok, ktoré zatiaľ nemáme pod kontrolou\" — a ďalším krokom je trénovanie na väčších a pestrejších dátach, nie vyžmýkanie ďalšieho percenta z jedného korpusu."
+              "Model, ktorý dosiahne 99 % na jednom datasete a 75 % na druhom, sa nenaučil, ako znie Parkinsonova choroba — naučil sa, ako znie konkrétna nahrávacia miestnosť, mikrofón a jazyk. SHAP grafy to robia viditeľným: pri zmene datasetu sa model potichu začne opierať o úplne inú sadu príznakov. Samotné číslo presnosti na to neupozorní nijako. Uvidíš to až vtedy, keď model otestuješ inde.",
+              "Zmenilo mi to spôsob, akým čítam výsledky. Jedno vysoké skóre na jednom datasete je pre medicínsku aplikáciu takmer bezcenné, lebo tam model narazí na nahrávky z podmienok, aké nikdy nevidel. Poctivý záver práce preto nebol „strojové učenie deteguje Parkinsonovu chorobu\", ale „vie to, za podmienok, ktoré zatiaľ nemáme pod kontrolou\" — a ďalším krokom je trénovanie na väčších a pestrejších dátach, nie vyžmýkanie ďalšieho percenta z jedného datasetu."
             ]
           },
           {
@@ -216,7 +216,7 @@
       "title": "API modul pre detekciu Parkinsonovej choroby z hlasových príznakov pomocou strojového učenia",
       "summary": "Diplomová práca, nadväzuje na moju bakalársku prácu — zabalenie natrénovaného klasifikátora do API modulu, aby ho vedeli použiť aj iné aplikácie. Rozpracované, detaily doplním po obhajobe.",
       "role": "Výskum a implementácia",
-      "timeline": "2025 — súčasnosť",
+      "timeline": "2026 — súčasnosť",
       "team": "Diplomová práca, TUKE",
       "lead": "Nadväzuje na moju bakalársku prácu: natrénovaný model na detekciu Parkinsonovej choroby zabaľujem do API, ktoré vedia priamo volať aj iné aplikácie, namiesto toho, aby zostal osamote v notebooku.",
       "atAGlance": [],

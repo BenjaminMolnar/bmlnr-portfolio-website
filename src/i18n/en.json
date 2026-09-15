@@ -62,11 +62,11 @@
     },
     "gemer-grand-slam": {
       "title": "Gemer Grand Slam",
-      "summary": "Full-stack platform for an international amateur tennis circuit in the historical Gemer region spanning Slovakia and Hungary. Public results and standings, self-service player registration, and a back-office organisers use to run the events.",
+      "summary": "Full-stack platform for an international amateur tennis circuit in the historical Gemer region spanning Slovakia and Hungary. Public results, standings and brackets, plus a back-office organisers use to run the events.",
       "role": "Design & full-stack",
       "timeline": "2026 — present",
       "team": "Solo project",
-      "lead": "A tournament platform for an international amateur tennis circuit in the Gemer region. Players register themselves, spectators follow results and standings as they happen, and organisers run the whole event from a back-office instead of a group chat.",
+      "lead": "A tournament platform for an international amateur tennis circuit in the Gemer region. Spectators can check results and standings once they're published after each tournament, and organisers run the whole event from a back-office instead of a Facebook page.",
       "atAGlance": [
         { "label": "Frontend", "value": "React 19 · TypeScript · Vite · Tailwind CSS · React Router · TanStack Query · i18next" },
         { "label": "Backend", "value": "Java 21 · Spring Boot 3.5 · Spring Data JPA · Flyway · Bean Validation" },
@@ -78,19 +78,19 @@
           {
             "heading": "The problem",
             "body": [
-              "An amateur circuit spread across two countries has no easy way to keep everyone informed. Draws and results live in a group chat, standings are recalculated by hand, and a player who wants to enter has to find the right person and ask. Nobody outside the venue knows what is happening until it is over."
+              "An amateur circuit spread across two countries had no dedicated place to keep everyone informed. Draws and results were shared through the organisation's Facebook page, and standings were recalculated by hand. Nobody outside the venue knew what was happening until it was over."
             ]
           },
           {
             "heading": "What I built",
             "body": [
-              "A public site where anyone can follow results and standings for the circuit, a self-service flow where players register for tournaments themselves, and an admin back-office where organisers manage tournaments, draws and results. The API is documented with Swagger, and the whole stack — database, backend, frontend — runs from a single Docker Compose file."
+              "A public site where anyone can browse results, player profiles, tournament brackets and a photo gallery for the circuit, plus an admin account organisers use to manage tournaments, enter results and update the gallery. It also includes an automatic seeding system that generates fair brackets for singles and doubles."
             ]
           },
           {
             "heading": "How it works",
             "body": [
-              "A React front end talks to a Spring Boot REST API. Server state is handled by TanStack Query rather than hand-rolled fetching, which keeps caching and refetching out of the components. Data lives in PostgreSQL behind Spring Data JPA, with the schema versioned in Flyway migrations so the database can be rebuilt from scratch at any time. Request payloads are checked with Bean Validation before they reach the service layer. The repository is split into backend/ and frontend/, with the backend organised by domain rather than by technical layer."
+              "A React front end talks to a Spring Boot REST API, documented with Swagger. Server state is handled by TanStack Query rather than hand-rolled fetching, which keeps caching and refetching out of the components. Data lives in PostgreSQL behind Spring Data JPA, with the schema versioned in Flyway migrations so the database can be rebuilt from scratch at any time. Request payloads are checked with Bean Validation before they reach the service layer. The repository is split into backend/ and frontend/, with the backend organised by domain rather than by technical layer, and the whole stack runs from a single Docker Compose file. The plan is to keep building it out so it can be reused by other tournament organisers — eventually as a SaaS product rather than a one-off site."
             ]
           },
           {
@@ -109,7 +109,7 @@
       "role": "Design & development",
       "timeline": "2026",
       "team": "Solo, for a client",
-      "lead": "A presentation site for a family-run electrical contracting company. The goal is not clicks or sign-ups — it is a phone call. Everything on the page is arranged to make that one action as easy as possible.",
+      "lead": "A presentation site for a family-run electrical contracting company. The goal is visibility — so that when someone around Rožňava needs electrical work done, J-Elkor is the name that comes to mind.",
       "atAGlance": [
         { "label": "Frontend", "value": "React · TypeScript · Vite · React Router · Tailwind CSS" },
         { "label": "Forms", "value": "Web3Forms" },
@@ -121,19 +121,19 @@
           {
             "heading": "The problem",
             "body": [
-              "The company has thirty years of work behind it and no website. Customers find them by word of mouth, which works locally but does not travel. They needed something that shows what they do, proves they are qualified, and makes calling them a single tap — not a form-heavy site, not an e-shop, and definitely nothing that needs maintaining."
+              "The company has thirty years of work behind it and no website. Customers find them by word of mouth, which works locally but does not travel. They needed something that shows what they do, proves they are qualified, and makes it easy to get in touch — a simple, low-maintenance presentation rather than a complex site with more moving parts than the business needs."
             ]
           },
           {
             "heading": "What I built",
             "body": [
-              "A single scrolling page with six services, a short company history, a photo gallery and a footer with all the legal details. Each service also gets its own subpage at /sluzby/:slug with its own gallery and call-to-action. The call button opens a modal with the number as a tel: link — one tap dials on mobile — plus a copy button as a fallback on desktop, where tel: links often go nowhere. The contact form posts to Web3Forms and lands in the owner's inbox."
+              "A single scrolling page with six services, a short company history, a photo gallery and a footer with all the legal details. Each service also gets its own subpage at /sluzby/:slug with its own gallery and call-to-action. The call button opens a modal with the number as a tel: link — one tap on mobile calls the company right away — plus a copy button as a fallback on desktop, where tel: links often go nowhere. The contact form posts to Web3Forms and lands in the owner's inbox."
             ]
           },
           {
             "heading": "How it works",
             "body": [
-              "Static React application, no backend and no database. Content lives in the repository as typed constants, so updating a price or a service means editing a file and pushing. Six service subpages share one layout component and differ only in data. Navigation on the home page uses scroll-spy — the active section is detected with IntersectionObserver and marked with a green bar under the matching menu item. Brand colour and typography are set once in the Tailwind config, so the whole site can be re-skinned from one place."
+              "Static React application, no backend and no database. Content lives in the repository as typed constants, so updating a service means editing a file and pushing. Six service subpages fall into three layout templates rather than one shared component — Elektroinštalácie and Výkopové práce share one structure, Bleskozvody and NN prípojky another, and Zabezpečovacie systémy and Vrátniky the third, documented in a separate design spec. Navigation on the home page uses scroll-spy — the active section is detected with IntersectionObserver and marked with a green bar under the matching menu item. Brand colour and typography are set once in the Tailwind config, so the whole site can be re-skinned from one place."
             ]
           },
           {
@@ -196,8 +196,8 @@
             "heading": "What I learned",
             "body": [
               "The 99% is not the result. The gap between the two datasets is.",
-              "A model that scores 99% on one corpus and 75% on another has not learned what Parkinson's sounds like — it has learned what that particular recording room, microphone and language sound like. The SHAP plots make it visible: change the dataset and the model quietly starts relying on an entirely different set of features. Nothing in the accuracy number warns you about this. You only see it when you test somewhere else.",
-              "That reframed how I read results. A single high score on a single dataset is close to meaningless for a medical application, where the model will meet recordings made in conditions it has never seen. The honest conclusion of the thesis was therefore not \"machine learning detects Parkinson's\" but \"it can, under conditions we do not yet control\" — and the next step is training on larger, more varied data rather than squeezing another percent out of one corpus."
+              "A model that scores 99% on one dataset and 75% on another has not learned what Parkinson's sounds like — it has learned what that particular recording room, microphone and language sound like. The SHAP plots make it visible: change the dataset and the model quietly starts relying on an entirely different set of features. Nothing in the accuracy number warns you about this. You only see it when you test somewhere else.",
+              "That reframed how I read results. A single high score on a single dataset is close to meaningless for a medical application, where the model will meet recordings made in conditions it has never seen. The honest conclusion of the thesis was therefore not \"machine learning detects Parkinson's\" but \"it can, under conditions we do not yet control\" — and the next step is training on larger, more varied data rather than squeezing another percent out of one dataset."
             ]
           },
           {
@@ -216,7 +216,7 @@
       "title": "API Module for Parkinson's Disease Detection from Voice Features Using Machine Learning",
       "summary": "Master's thesis, building on my bachelor's work — packaging the trained classifier as an API module so other applications can use it. In progress, details to follow after the defence.",
       "role": "Research & implementation",
-      "timeline": "2025 — present",
+      "timeline": "2026 — present",
       "team": "Master's thesis, TUKE",
       "lead": "A follow-up to my bachelor's thesis: turning a trained Parkinson's detection model into an API that other applications can call directly, instead of a model sitting alone in a notebook.",
       "atAGlance": [],
