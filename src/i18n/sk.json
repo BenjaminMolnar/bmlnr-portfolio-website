@@ -255,8 +255,12 @@
     "emailLabel": "Napíš mi priamo",
     "form": {
       "name": "Meno",
+      "namePlaceholder": "Bill Gates",
       "email": "E-mail",
+      "emailPlaceholder": "vasemail@gmail.com",
       "message": "Správa",
+      "messagePlaceholder": "Napíš mi svoju myšlienku, nápad alebo ponuku…",
+      "required": "* —> povinné pole",
       "submit": "Odoslať správu",
       "sending": "Odosielam…",
       "success": "Správa bola odoslaná, ozvem sa čoskoro.",

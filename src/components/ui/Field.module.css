@@ -17,3 +17,11 @@
 .control:focus {
   border-color: var(--accent);
 }
+
+.control::placeholder {
+  color: var(--text-muted);
+}
+
+.asterisk {
+  color: var(--danger);
+}

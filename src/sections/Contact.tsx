@@ -46,6 +46,7 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          subject: `Nová správa z bmlnr.com od ${values.name}`,
           ...values,
           botcheck: '',
         }),
@@ -80,6 +81,8 @@ export function Contact() {
             <Field
               label={t('contact.form.name')}
               name="name"
+              required
+              placeholder={t('contact.form.namePlaceholder')}
               value={values.name}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setValues((v) => ({ ...v, name: e.target.value }))
@@ -89,6 +92,8 @@ export function Contact() {
               label={t('contact.form.email')}
               name="email"
               type="email"
+              required
+              placeholder={t('contact.form.emailPlaceholder')}
               value={values.email}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setValues((v) => ({ ...v, email: e.target.value }))
@@ -99,13 +104,17 @@ export function Contact() {
               name="message"
               as="textarea"
               rows={5}
+              required
+              placeholder={t('contact.form.messagePlaceholder')}
               value={values.message}
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
                 setValues((v) => ({ ...v, message: e.target.value }))
               }
             />
 
-            <Button disabled={status === 'submitting'}>
+            <p className={`${styles.requiredNote} t-body-s`}>{t('contact.form.required')}</p>
+
+            <Button type="submit" disabled={status === 'submitting'}>
               {status === 'submitting' ? t('contact.form.sending') : t('contact.form.submit')}
             </Button>
 

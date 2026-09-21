@@ -15,6 +15,9 @@
   --accent-deep:  #1D4ED8;
   --accent-tint:  rgba(59,130,246,0.18);   /* pozadie tagov */
 
+  /* stavy */
+  --danger:       #F87171;  /* povinné polia, chybové stavy */
+
   /* text */
   --text:         #EAF0F8;
   --text-2:       #A9B8D0;

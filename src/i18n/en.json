@@ -255,8 +255,12 @@
     "emailLabel": "Email me directly",
     "form": {
       "name": "Name",
+      "namePlaceholder": "Bill Gates",
       "email": "Email",
+      "emailPlaceholder": "exampleemail@gmail.com",
       "message": "Message",
+      "messagePlaceholder": "Write me your idea, thought, or offer…",
+      "required": "* —> required field",
       "submit": "Send message",
       "sending": "Sending…",
       "success": "Message sent, I'll get back to you soon.",

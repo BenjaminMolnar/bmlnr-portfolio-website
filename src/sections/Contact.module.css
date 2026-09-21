@@ -27,6 +27,10 @@
   opacity: 0;
 }
 
+.requiredNote {
+  color: var(--danger);
+}
+
 .error {
   color: var(--accent-light);
 }
