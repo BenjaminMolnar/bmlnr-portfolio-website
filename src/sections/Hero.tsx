@@ -6,9 +6,10 @@ import { useTypewriter } from '../hooks/useTypewriter';
 import styles from './Hero.module.css';
 
 export function Hero() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const roles = t('hero.roles', { returnObjects: true }) as string[];
   const role = useTypewriter(roles);
+  const cvHref = i18n.language === 'sk' ? '/cv/benjamin-molnar-cv-sk.pdf' : '/cv/benjamin-molnar-cv-en.pdf';
 
   return (
     <Section id="home">
@@ -25,7 +26,7 @@ export function Hero() {
 
             <div className={styles.actions}>
               <Button href="#projects">{t('hero.cta.projects')}</Button>
-              <Button variant="secondary" href="/cv/benjamin-molnar-cv.pdf">
+              <Button variant="secondary" href={cvHref}>
                 {t('hero.cta.cv')}
               </Button>
             </div>
