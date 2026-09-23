@@ -53,6 +53,7 @@
     "eyebrow": "02 — Projects",
     "title": "Selected work",
     "viewDetails": "View details",
+    "visitWebsite": "Visit website",
     "coverPlaceholder": "screenshot",
     "status": {
       "in-progress": "In progress",
@@ -95,7 +96,41 @@
           },
           {
             "heading": "What I learned",
-            "body": ["TODO"]
+            "subsections": [
+              {
+                "heading": "Design",
+                "body": [
+                  "Before writing any code I planned the whole thing in Figma — but since this was my first real project, I didn't yet know how components and variables actually worked, so the first weeks were more about learning the tool than the design. Once that clicked, it paid for itself: consolidating 58 components down to ~20 and 521 ad-hoc colours into 8 named tokens meant the design mapped almost directly onto Tailwind's @theme layer, and building the tournament page even caught a missing court-count field early."
+                ]
+              },
+              {
+                "heading": "Backend",
+                "body": [
+                  "Everything about the backend was new to me going in — Spring Boot, structuring a Java application, and how to actually connect PostgreSQL tables to Java classes through entities, repositories, services, mappers and DTOs. I built that same set of files for every domain (seasons, venues, players, tournaments...) until the pattern stopped being unfamiliar and became something I could apply without having to relearn it each time."
+                ]
+              },
+              {
+                "heading": "Frontend",
+                "body": [
+                  "The frontend was just as new — I'd never worked with React, Tailwind, or a token-based theming system before this project. Building every page, component, hook and route from scratch taught me a whole set of patterns I didn't have going in, and working with TanStack Query changed how I think about \"server data\" versus local component state."
+                ]
+              },
+              {
+                "heading": "Environment",
+                "body": [
+                  "Some of the earliest bugs had nothing to do with my code — a leftover VS Code extension had quietly rewritten my terminal profile to point JAVA_HOME at a root-only path, and WSL2 would occasionally stop forwarding localhost after the machine slept. Neither was a logic bug, but both taught me to read the actual error instead of assuming the fault was in my own code."
+                ]
+              },
+              {
+                "heading": "Product thinking",
+                "body": [
+                  "Not every planned feature survives contact with how the sport is actually run — I built a full public registration form before realising players still have to pay their entry fee in person, making the online step pure duplicate work. Cutting a feature I'd already built was the better call than shipping it anyway."
+                ]
+              }
+            ],
+            "body": [
+              "The project is still going — starting the admin interface next, so more lessons will probably land here."
+            ]
           }
         ]
       },

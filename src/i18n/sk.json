@@ -19,8 +19,8 @@
     "title": "Trochu o mne",
     "introEyebrow": "Predstavenie",
     "intro": [
-      "Som študent informatiky z Košíc a momentálne pracujem na svojej diplomovke. Vysoká škola mi dala dobrý všeobecný základ, no bakalársku aj diplomovú prácu som zameral na strojové učenie, čo ma baví najviac. Rovnako rád však robím aj na rozhraniach, backende či online prezentácii projektov. Počas Erasmu v Lisabone som pracoval s ERP systémom Odoo a analýzou dát v MySQL a Pentaho BI. Mimo kódenia súťažne hrám tenis a behávam.",
-      "Mojím hlavným projektom je Gemer Grand Slam – platforma pre medzinárodný amatérsky tenisový okruh, ktorý prebieha na Slovensku a v Maďarsku. Vzhľadom na veľké množstvo dát o hráčoch, turnajoch a výsledkoch si projekt vyžiadal plnohodnotný backend s vlastnou databázou, ako aj admin zónu, kde organizátori jednoducho nahadzujú výsledky a spravujú fotogalériu. Aktuálne pracujem na systéme nasadzovania, ktorý automaticky generuje spravodlivých turnajových „pavúkov\" pre dvojhry aj štvorhry. Celá aplikácia je kontajnerizovaná a navrhnutá s dôrazom na opätovné použitie, s plánom v budúcnosti ju sprístupniť ako službu pre ďalších organizátorov turnajov.",
+      "Som študent informatiky z Košíc a momentálne pracujem na svojej diplomovke. Škola mi dala dobrý všeobecný základ, no bakalársku aj diplomovú prácu som zameral na strojové učenie, čo ma baví najviac. Rovnako rád však robím frontend, backend či online prezentáciu projektov. Počas Erasmu v Lisabone som pracoval s ERP systémom Odoo a analýzou dát v MySQL a Pentaho BI. Mimo kódenia súťažne hrám tenis a behávam.",
+      "Mojím hlavným projektom je Gemer Grand Slam – platforma pre medzinárodný amatérsky tenisový okruh na Slovensku a v Maďarsku. Vzhľadom na množstvo dát o hráčoch a turnajoch si projekt vyžiadal vlastný backend s admin zónou pre spravovanie výsledkov a fotogalérií. Aktuálne pracujem na automatickom systéme nasadzovania pre spravodlivé turnajové pavúky pre dvojhry aj štvorhry. Celá aplikácia je kontajnerizovaná s cieľom v budúcnosti ju ponúknuť ako službu ďalším organizátorom.",
       "Okrem iného som navrhol a naprogramoval aj tento web, na ktorom sa práve nachádzate, a tiež prezentačnú stránku pre rodinnú elektroinštalačnú firmu J-Elkor. Tam bolo cieľom jednoducho zviditeľniť ich služby na lokálnom trhu."
     ],
     "educationEyebrow": "Vzdelanie",
@@ -53,6 +53,7 @@
     "eyebrow": "02 — Projekty",
     "title": "Vybrané práce",
     "viewDetails": "Zobraziť detail",
+    "visitWebsite": "Navštíviť web",
     "coverPlaceholder": "screenshot",
     "status": {
       "in-progress": "Rozpracované",
@@ -95,7 +96,41 @@
           },
           {
             "heading": "Čo som sa naučil",
-            "body": ["TODO"]
+            "subsections": [
+              {
+                "heading": "Dizajn",
+                "body": [
+                  "Predtým, než som napísal kód, som si celý projekt naplánoval vo Figme — keďže to bol môj prvý väčší projekt, ešte som poriadne nevedel, ako fungujú komponenty a premenné, takže prvé týždne som sa učil skôr nástroj ako dizajn. Keď to zapadlo, vrátilo sa mi to: zredukoval som 58 komponentov na približne 20 a 521 farieb na osem pomenovaných tokenov, vďaka čomu dizajn takmer priamo sadol na Tailwindovú @theme vrstvu, a pri skladaní stránky turnaja som vďaka nemu včas odhalil chýbajúce pole s počtom kurtov."
+                ]
+              },
+              {
+                "heading": "Backend",
+                "body": [
+                  "Backend bol pre mňa úplne nový v každom smere — Spring Boot, stavba Java aplikácie, aj to, ako vôbec prepojiť tabuľky v PostgreSQL s Java triedami cez entity, repository, service, mapper a DTO. Tú istú sadu súborov som postavil pre každú doménu (sezóny, miesta, hráči, turnaje...), až kým sa z neznámeho postupu nestal vzor, ktorý viem použiť bez toho, aby som sa ho musel zakaždým učiť odznova."
+                ]
+              },
+              {
+                "heading": "Frontend",
+                "body": [
+                  "Frontend bol rovnako celý nový — pred týmto projektom som nikdy nepracoval s Reactom, Tailwindom ani s dizajnovými tokenmi cez @theme. Stavba každej stránky, komponentu, hooku aj routy od nuly ma naučila kopu vzorov, ktoré som predtým nemal, a práca s TanStack Query mi zmenila spôsob, akým rozmýšľam nad „dátami zo servera\" oproti lokálnemu stavu komponentu."
+                ]
+              },
+              {
+                "heading": "Prostredie",
+                "body": [
+                  "Časť ranných chýb nemala s mojím kódom nič spoločné — staré rozšírenie vo VS Code mi potichu prepísalo terminálový profil tak, že JAVA_HOME ukazovalo na cestu prístupnú len rootovi, a WSL2 zase občas po uspaní prestalo presmerúvať localhost. Ani jedno nebola logická chyba, ale oboje ma naučilo čítať skutočnú chybovú hlášku namiesto toho, aby som hneď hľadal chybu vo vlastnom kóde."
+                ]
+              },
+              {
+                "heading": "Produktové rozhodnutia",
+                "body": [
+                  "Nie každá naplánovaná funkcia prežije stret s tým, ako sa daný šport reálne organizuje — postavil som celý verejný formulár na prihlásenie skôr, než mi došlo, že hráč musí štartovné aj tak zaplatiť osobne, takže online krok bol len práca navyše. Zmazať už hotovú funkciu bolo nakoniec lepšie rozhodnutie, než ju nasadiť."
+                ]
+              }
+            ],
+            "body": [
+              "Projekt stále pokračuje — ďalší na rade je admin rozhranie, takže sem časom pravdepodobne pribudnú ďalšie lekcie."
+            ]
           }
         ]
       },

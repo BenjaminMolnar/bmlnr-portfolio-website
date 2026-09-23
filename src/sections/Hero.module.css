@@ -66,9 +66,10 @@
   height: 400px;
   flex-shrink: 0;
   object-fit: cover;
-  object-position: center 0%;
+  object-position: center 55%;
   border-radius: 50%;
   border: 4px solid var(--text);
+  transform: translateX(50px);
 }
 
 @media (max-width: 900px) {
@@ -80,6 +81,7 @@
   .photo {
     width: 260px;
     height: 260px;
+    transform: none;
   }
 
   .hero {

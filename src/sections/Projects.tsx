@@ -41,12 +41,24 @@ export function Projects() {
                     ))}
                   </div>
 
-                  <Link
-                    to={`/project/${project.slug}`}
-                    className={`${styles.details} t-label-m`}
-                  >
-                    {t('projects.viewDetails')} →
-                  </Link>
+                  <div className={styles.actions}>
+                    {project.links.live && (
+                      <a
+                        href={project.links.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${styles.details} t-label-m`}
+                      >
+                        {t('projects.visitWebsite')} →
+                      </a>
+                    )}
+                    <Link
+                      to={`/project/${project.slug}`}
+                      className={`${styles.details} t-label-m`}
+                    >
+                      {t('projects.viewDetails')} →
+                    </Link>
+                  </div>
                 </div>
               </article>
             </Card>

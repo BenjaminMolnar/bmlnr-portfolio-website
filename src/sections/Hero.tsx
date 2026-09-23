@@ -33,7 +33,7 @@ export function Hero() {
           </div>
 
           <img
-            src="/images/profile_half.jpg"
+            src="/images/cover_photo.PNG"
             alt="Benjamin Molnár"
             className={styles.photo}
             width={400}

@@ -18,7 +18,10 @@ export const projects: Project[] = [
     status: 'in-progress',
     featured: true,
     tech: ['React', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL'],
-    links: { github: 'https://github.com/BenjaminMolnar/gemer-grand-slam' },
+    links: {
+      live: 'https://www.gemergrandslam.sk',
+      github: 'https://github.com/BenjaminMolnar/gemer-grand-slam',
+    },
     cover: '/images/projects/gemer-grand-slam/cover.png',
     gallery: [{ src: '/images/projects/gemer-grand-slam/cover.png', captionKey: 'cover' }],
   },
@@ -28,7 +31,10 @@ export const projects: Project[] = [
     status: 'pre-launch',
     featured: true,
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
-    links: { github: 'https://github.com/BenjaminMolnar/j-elkor-web' },
+    links: {
+      live: 'https://www.j-elkor.sk',
+      github: 'https://github.com/BenjaminMolnar/j-elkor-web',
+    },
     cover: '/images/projects/j-elkor/cover.png',
     gallery: [{ src: '/images/projects/j-elkor/cover.png', captionKey: 'cover' }],
   },

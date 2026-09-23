@@ -11,7 +11,8 @@ import { projects } from '../data/projects';
 import styles from './ProjectDetail.module.css';
 
 type AtAGlanceRow = { label: string; value: string };
-type CaseStudyBlock = { heading: string; body: string[] };
+type CaseStudySubsection = { heading: string; body: string[] };
+type CaseStudyBlock = { heading: string; body?: string[]; subsections?: CaseStudySubsection[] };
 
 export function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
@@ -112,7 +113,19 @@ export function ProjectDetail() {
                 {blocks.map((block) => (
                   <div key={block.heading} className={styles.block}>
                     <h2 className="t-heading-l">{block.heading}</h2>
-                    {block.body.map((paragraph) => (
+
+                    {block.subsections?.map((sub) => (
+                      <div key={sub.heading} className={styles.subsection}>
+                        <h3 className="t-heading-m">{sub.heading}</h3>
+                        {sub.body.map((paragraph) => (
+                          <p key={paragraph} className="t-body-m">
+                            {paragraph}
+                          </p>
+                        ))}
+                      </div>
+                    ))}
+
+                    {block.body?.map((paragraph) => (
                       <p key={paragraph} className="t-body-m">
                         {paragraph}
                       </p>

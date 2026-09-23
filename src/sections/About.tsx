@@ -26,7 +26,7 @@ export function About() {
         <h2 className="t-heading-xl">{t('about.title')}</h2>
 
         <div className={styles.top}>
-          <img src="/images/full_body.jpg" alt="Benjamin Molnár" className={styles.photo} />
+          <img src="/images/full_body_bp.jpeg" alt="Benjamin Molnár" className={styles.photo} />
 
           <Card>
             <Eyebrow>{t('about.introEyebrow')}</Eyebrow>

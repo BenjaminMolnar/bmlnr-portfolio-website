@@ -41,9 +41,14 @@
   gap: var(--s-8);
 }
 
-.details {
-  align-self: flex-start;
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-12);
   margin-top: var(--s-8);
+}
+
+.details {
   display: inline-flex;
   align-items: center;
   gap: var(--s-8);
