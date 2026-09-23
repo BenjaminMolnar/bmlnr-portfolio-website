@@ -8,7 +8,7 @@
   "hero": {
     "status": "Otvorený novým príležitostiam",
     "roles": ["Full-stack vývojár", "Frontend vývojár", "Data Science"],
-    "lead": "Tvorím webové aplikácie od začiatku do konca.",
+    "lead": "Študent informatiky zameraný na strojové učenie, ktorý rovnako rád buduje aj zvyšok stacku.",
     "cta": {
       "projects": "Pozrieť projekty",
       "cv": "Stiahnuť životopis"
@@ -16,27 +16,300 @@
   },
   "about": {
     "eyebrow": "01 — O mne",
-    "title": "O mne"
+    "title": "Trochu o mne",
+    "introEyebrow": "Predstavenie",
+    "intro": [
+      "Som študent informatiky z Košíc a momentálne pracujem na svojej diplomovke. Škola mi dala dobrý všeobecný základ, no bakalársku aj diplomovú prácu som zameral na strojové učenie, čo ma baví najviac. Rovnako rád však robím frontend, backend či online prezentáciu projektov. Počas Erasmu v Lisabone som pracoval s ERP systémom Odoo a analýzou dát v MySQL a Pentaho BI. Mimo kódenia súťažne hrám tenis a behávam.",
+      "Mojím hlavným projektom je Gemer Grand Slam – platforma pre medzinárodný amatérsky tenisový okruh na Slovensku a v Maďarsku. Vzhľadom na množstvo dát o hráčoch a turnajoch si projekt vyžiadal vlastný backend s admin zónou pre spravovanie výsledkov a fotogalérií. Aktuálne pracujem na automatickom systéme nasadzovania pre spravodlivé turnajové pavúky pre dvojhry aj štvorhry. Celá aplikácia je kontajnerizovaná s cieľom v budúcnosti ju ponúknuť ako službu ďalším organizátorom.",
+      "Okrem iného som navrhol a naprogramoval aj tento web, na ktorom sa práve nachádzate, a tiež prezentačnú stránku pre rodinnú elektroinštalačnú firmu J-Elkor. Tam bolo cieľom jednoducho zviditeľniť ich služby na lokálnom trhu."
+    ],
+    "educationEyebrow": "Vzdelanie",
+    "education": [
+      { "years": "2018 – 2022", "title": "Gymnázium P. J. Šafárika v Rožňave", "subtitle": "Stredná škola" },
+      { "years": "2022 – 2025", "title": "Technická univerzita v Košiciach", "subtitle": "Bc. — Informatika" },
+      { "years": "2025 – 2026", "title": "Instituto Superior Técnico, Lisabon", "subtitle": "Erasmus pobyt" },
+      { "years": "2025 – 2027", "title": "Technická univerzita v Košiciach", "subtitle": "Ing. — Informatika" }
+    ],
+    "languagesEyebrow": "Jazyky",
+    "languages": [
+      { "name": "Maďarčina", "level": "Materinský jazyk", "percent": 100 },
+      { "name": "Slovenčina", "level": "C2 — Plynulý", "percent": 92 },
+      { "name": "Angličtina", "level": "B2 — Stredne pokročilý", "percent": 65 }
+    ],
+    "languagesNote": "Úrovne podľa CEFR",
+    "softSkillsEyebrow": "Mäkké zručnosti",
+    "softSkills": ["Riešenie problémov", "Tímová práca", "Komunikácia", "Prispôsobivosť", "Time management", "Kritické myslenie", "Samoštúdium", "Analytické myslenie"],
+    "certificatesEyebrow": "Certifikáty",
+    "certificates": [
+      { "years": "2020", "title": "CCNA Routing and Switching", "subtitle": "Cisco Networking Academy" },
+      { "years": "2022", "title": "ECDL Certificate (M2, M3, M4, M7)", "subtitle": "European Computer Driving Licence" }
+    ],
+    "techStackEyebrow": "Technológie",
+    "techStackLanguages": "Jazyky",
+    "techStackFrameworks": "Frameworky",
+    "techStackTools": "Nástroje"
   },
   "projects": {
     "eyebrow": "02 — Projekty",
-    "title": "Projekty"
+    "title": "Vybrané práce",
+    "viewDetails": "Zobraziť detail",
+    "visitWebsite": "Navštíviť web",
+    "coverPlaceholder": "screenshot",
+    "status": {
+      "in-progress": "Rozpracované",
+      "in-design": "Vo fáze návrhu",
+      "pre-launch": "Pripravené na spustenie",
+      "completed": "Dokončené"
+    },
+    "gemer-grand-slam": {
+      "title": "Gemer Grand Slam",
+      "summary": "Full-stack platforma pre medzinárodný amatérsky tenisový okruh v historickom regióne Gemer na slovensko-maďarskom pomedzí. Verejné výsledky, rebríčky a pavúky, a administrácia, cez ktorú organizátori vedú turnaje.",
+      "role": "Dizajn a full-stack",
+      "timeline": "2026 — súčasnosť",
+      "team": "Samostatný projekt",
+      "lead": "Turnajová platforma pre medzinárodný amatérsky tenisový okruh v regióne Gemer. Diváci si môžu pozrieť výsledky a rebríčky, keď sú zverejnené po turnaji, a organizátori vedú celý turnaj cez administráciu namiesto facebookovej stránky.",
+      "atAGlance": [
+        { "label": "Frontend", "value": "React 19 · TypeScript · Vite · Tailwind CSS · React Router · TanStack Query · i18next" },
+        { "label": "Backend", "value": "Java 21 · Spring Boot 3.5 · Spring Data JPA · Flyway · Bean Validation" },
+        { "label": "Database", "value": "PostgreSQL 17" },
+        { "label": "Infra", "value": "Docker Compose" }
+      ],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "Problém",
+            "body": [
+              "Amatérsky okruh rozložený medzi dve krajiny nemal žiadne vyhradené miesto, kde by boli všetci v obraze. Pavúky a výsledky sa zverejňovali cez facebookovú stránku organizácie a rebríčky sa prepočítavali ručne. Kto nebol priamo na mieste, nevedel nič až do konca turnaja."
+            ]
+          },
+          {
+            "heading": "Čo som vytvoril",
+            "body": [
+              "Verejná stránka, kde ktokoľvek nájde výsledky, profily hráčov, turnajové pavúky a fotogalériu okruhu, a administrátorský účet, cez ktorý organizátori spravujú turnaje, zapisujú výsledky a aktualizujú galériu. Súčasťou je aj automatický losovací systém, ktorý generuje spravodlivé pavúky pre dvojhry aj štvorhry."
+            ]
+          },
+          {
+            "heading": "Ako to funguje",
+            "body": [
+              "React frontend komunikuje so Spring Boot REST API, zdokumentovaným cez Swagger. Serverový stav rieši TanStack Query namiesto ručného fetchovania, čím sa cachovanie a obnovovanie dát dostáva von z komponentov. Dáta sú v PostgreSQL cez Spring Data JPA, schéma je verzovaná Flyway migráciami, takže databázu viem kedykoľvek postaviť odznova. Vstupy sa kontrolujú cez Bean Validation ešte pred servisnou vrstvou. Repozitár je rozdelený na backend/ a frontend/, backend je členený podľa domény, nie podľa technických vrstiev, a celý stack sa spúšťa jedným Docker Compose súborom. V pláne je projekt ďalej rozvíjať tak, aby sa dal znovupoužiť aj inými organizátormi turnajov — v budúcnosti ako SaaS produkt, nie len jednorazová stránka."
+            ]
+          },
+          {
+            "heading": "Čo som sa naučil",
+            "subsections": [
+              {
+                "heading": "Dizajn",
+                "body": [
+                  "Predtým, než som napísal kód, som si celý projekt naplánoval vo Figme — keďže to bol môj prvý väčší projekt, ešte som poriadne nevedel, ako fungujú komponenty a premenné, takže prvé týždne som sa učil skôr nástroj ako dizajn. Keď to zapadlo, vrátilo sa mi to: zredukoval som 58 komponentov na približne 20 a 521 farieb na osem pomenovaných tokenov, vďaka čomu dizajn takmer priamo sadol na Tailwindovú @theme vrstvu, a pri skladaní stránky turnaja som vďaka nemu včas odhalil chýbajúce pole s počtom kurtov."
+                ]
+              },
+              {
+                "heading": "Backend",
+                "body": [
+                  "Backend bol pre mňa úplne nový v každom smere — Spring Boot, stavba Java aplikácie, aj to, ako vôbec prepojiť tabuľky v PostgreSQL s Java triedami cez entity, repository, service, mapper a DTO. Tú istú sadu súborov som postavil pre každú doménu (sezóny, miesta, hráči, turnaje...), až kým sa z neznámeho postupu nestal vzor, ktorý viem použiť bez toho, aby som sa ho musel zakaždým učiť odznova."
+                ]
+              },
+              {
+                "heading": "Frontend",
+                "body": [
+                  "Frontend bol rovnako celý nový — pred týmto projektom som nikdy nepracoval s Reactom, Tailwindom ani s dizajnovými tokenmi cez @theme. Stavba každej stránky, komponentu, hooku aj routy od nuly ma naučila kopu vzorov, ktoré som predtým nemal, a práca s TanStack Query mi zmenila spôsob, akým rozmýšľam nad „dátami zo servera\" oproti lokálnemu stavu komponentu."
+                ]
+              },
+              {
+                "heading": "Prostredie",
+                "body": [
+                  "Časť ranných chýb nemala s mojím kódom nič spoločné — staré rozšírenie vo VS Code mi potichu prepísalo terminálový profil tak, že JAVA_HOME ukazovalo na cestu prístupnú len rootovi, a WSL2 zase občas po uspaní prestalo presmerúvať localhost. Ani jedno nebola logická chyba, ale oboje ma naučilo čítať skutočnú chybovú hlášku namiesto toho, aby som hneď hľadal chybu vo vlastnom kóde."
+                ]
+              },
+              {
+                "heading": "Produktové rozhodnutia",
+                "body": [
+                  "Nie každá naplánovaná funkcia prežije stret s tým, ako sa daný šport reálne organizuje — postavil som celý verejný formulár na prihlásenie skôr, než mi došlo, že hráč musí štartovné aj tak zaplatiť osobne, takže online krok bol len práca navyše. Zmazať už hotovú funkciu bolo nakoniec lepšie rozhodnutie, než ju nasadiť."
+                ]
+              }
+            ],
+            "body": [
+              "Projekt stále pokračuje — ďalší na rade je admin rozhranie, takže sem časom pravdepodobne pribudnú ďalšie lekcie."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "cover": "Verejné výsledky a rebríček"
+      }
+    },
+    "j-elkor": {
+      "title": "J-Elkor",
+      "summary": "Jednostránkový web pre rodinnú elektrikársku firmu s tridsaťročnou históriou. Šesť služieb, galéria realizácií a dve cesty ku kontaktu — tlačidlo na zavolanie a formulár, ktorý chodí priamo majiteľovi do schránky.",
+      "role": "Dizajn a vývoj",
+      "timeline": "2026",
+      "team": "Samostatne, pre klienta",
+      "lead": "Prezentačná stránka pre rodinnú elektrikársku firmu. Cieľom je zviditeľnenie — aby si na J-Elkor spomenul každý, kto v okolí Rožňavy potrebuje elektrikárske služby.",
+      "atAGlance": [
+        { "label": "Frontend", "value": "React · TypeScript · Vite · React Router · Tailwind CSS" },
+        { "label": "Forms", "value": "Web3Forms" },
+        { "label": "Backend", "value": "Žiadny — plne statické" },
+        { "label": "Content", "value": "Napevno v repozitári, bez CMS" }
+      ],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "Problém",
+            "body": [
+              "Firma má za sebou tridsať rokov práce a žiadnu webstránku. Zákazníci sa k nim dostávajú cez odporúčania, čo funguje lokálne, ale ďalej sa to nešíri. Potrebovali niečo, čo ukáže, čo robia, doloží ich kvalifikáciu a uľahčí kontakt — jednoduchú, nenáročnú prezentáciu namiesto zložitej stránky s viac súčiastkami, než firma potrebuje."
+            ]
+          },
+          {
+            "heading": "Čo som vytvoril",
+            "body": [
+              "Jedna scrollujúca stránka so šiestimi službami, krátkou históriou firmy, galériou realizácií a pätičkou so všetkými údajmi. Každá služba má navyše vlastnú podstránku na /sluzby/:slug s vlastnou galériou a výzvou na kontakt. Tlačidlo na zavolanie otvorí modálne okno s číslom ako tel: odkazom — na mobile môžeme jedným klikom hneď zavolať firme — a s tlačidlom na skopírovanie ako záložnou cestou pre desktop, kde tel: odkazy často nikam nevedú. Formulár odosiela cez Web3Forms priamo majiteľovi do schránky."
+            ]
+          },
+          {
+            "heading": "Ako to funguje",
+            "body": [
+              "Statická React aplikácia bez backendu a bez databázy. Obsah je v repozitári ako typované konštanty, takže zmena služby znamená upraviť súbor a pushnúť. Šesť podstránok služieb je rozdelených do troch rozložení namiesto jedného zdieľaného komponentu — Elektroinštalácie a Výkopové práce zdieľajú jednu štruktúru, Bleskozvody a NN prípojky ďalšiu a Zabezpečovacie systémy a Vrátniky tretiu, zdokumentované v samostatnej dizajnovej špecifikácii. Navigácia na hlavnej stránke používa scroll-spy — aktívna sekcia sa zisťuje cez IntersectionObserver a označuje zeleným pásikom pod položkou menu. Firemná farba a typografia sú nastavené raz v Tailwind configu, takže sa dá celý web prefarbiť z jedného miesta."
+            ]
+          },
+          {
+            "heading": "Čo som sa naučil",
+            "body": [
+              "Zaujímavý problém tu nebol technický. Stránka elektrikárskej firmy má jednu úlohu — dostať človeka k telefonátu — a každé rozhodnutie sa muselo merať týmto. Modálne okno na zavolanie je najlepší príklad: samotný tel: odkaz funguje na telefóne a na desktope potichu nespraví nič, takže potreboval záložné tlačidlo na skopírovanie čísla. Žiadna detekcia zariadenia, žiadne vetvenie v JavaScripte — len dve možnosti vedľa seba, kde každá pokrýva to, čo druhej chýba."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "cover": "Úvodná obrazovka s výzvou na akciu"
+      }
+    },
+    "parkinsons-voice-biomarkers": {
+      "title": "Predikcia Parkinsonovej choroby z hlasových biomarkerov",
+      "summary": "Bakalárska práca. Šesť klasifikačných modelov trénovaných na akustických príznakoch z hlasových nahrávok 162 rečníkov v dvoch datasetoch — talianskom a španielskom. Presnosť dosiahla 99 % na jednom datasete a spadla na 75 % na druhom, čo sa ukázalo ako najzaujímavejší výsledok celej práce.",
+      "role": "Výskum a implementácia",
+      "timeline": "okt 2024 — máj 2025",
+      "team": "Bakalárska práca, TUKE",
+      "lead": "Dokáže model strojového učenia rozpoznať Parkinsonovu chorobu len zo zvuku hlasu? Až 70 – 90 % pacientov si vyvinie hypokinetickú dysartriu, teda charakteristickú zmenu reči — signál tam teda je. Otázkou je, či ho model vie spoľahlivo zachytiť.",
+      "atAGlance": [
+        { "label": "Language", "value": "Python" },
+        { "label": "ML", "value": "scikit-learn · XGBoost" },
+        { "label": "Audio", "value": "librosa" },
+        { "label": "Analysis", "value": "SHAP · NumPy · pandas" },
+        { "label": "Models", "value": "Decision Tree · KNN · Logistic Regression · Random Forest · SVM · XGBoost" }
+      ],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "Otázka",
+            "body": [
+              "Parkinsonova choroba sa diagnostikuje klinicky a jej skoré štádiá sa rozpoznávajú ťažko. Ochorenie však zasahuje reč — u väčšiny pacientov sa prejaví hypokinetická dysartria, ktorá sa navonok ukáže ako znížená hlasitosť, monotónnosť a nepravidelný rytmus. To všetko sú merateľné vlastnosti zvukového signálu. Práca si položila úzku verziu otázky: ako presne vie model klasického strojového učenia oddeliť pacientov od zdravých rečníkov na základe krátkych nahrávok — a prežije tá presnosť zmenu datasetu?"
+            ]
+          },
+          {
+            "heading": "Dáta",
+            "body": [
+              "Dva datasety, spolu 162 rečníkov. Taliansky obsahuje 50 účastníkov — 22 zdravých a 28 diagnostikovaných — nahratých v tichej miestnosti podľa štandardizovaného protokolu: čítanie foneticky vyváženého textu, opakovanie slabík „pa\" a „ta\", fonácia samohlások a, e, i, o, u a čítanie slov a viet. Španielsky obsahuje 112 rodených hovorcov kastílskej španielčiny — 58 zdravých a 54 s klinicky potvrdenou Parkinsonovou chorobou — s úlohami fonácie samohlások, šestnástich naučených fráz, rýchleho opakovania „pa-ta-ka\" a voľného monológu nad obrázkom.",
+              "Namiesto zlievania všetkého dokopy boli nahrávky rozdelené do troch kategórií podľa typu rečovej úlohy a každá sa vyhodnocovala zvlášť: artikulácia slov a slabík, čítanie viet a textov, a fonácia samohlások. Rečové úlohy nie sú zameniteľné a ich zmiešaním by sa zakrylo, ktorá z nich signál skutočne nesie."
+            ]
+          },
+          {
+            "heading": "Metóda",
+            "body": [
+              "Z každej nahrávky knižnica librosa vyextrahovala sadu akustických príznakov: MFCC koeficienty a ich delta verzie, Mel spektrogramy, chroma príznaky, spektrálny kontrast, zero crossing rate, hlasitosť, jitter, shimmer, HNR, základnú frekvenciu a RMS energiu, spolu s ich priemermi a smerodajnými odchýlkami. Chýbajúce hodnoty sa doplnili priemerom stĺpca a všetko sa štandardizovalo cez StandardScaler, keďže surové príznaky majú veľmi rôzne rozsahy.",
+              "Rozdelenie dát si vyžadovalo pozornosť. Náhodné rozdelenie nahrávok by dostalo toho istého rečníka na obe strany a umelo nafúklo skóre, preto sa delilo na úrovni účastníkov — 80/20 podľa osoby, stratifikovane kvôli vyváženiu tried — a nahrávky každého rečníka ho nasledovali. Porovnávalo sa šesť modelov: rozhodovací strom, KNN, logistická regresia, náhodné lesy, SVM a XGBoost, každý ladený cez GridSearch a validovaný 5-násobnou krížovou validáciou. Každý model bežal v desiatich nezávislých iteráciách a uvedené čísla sú priemery. Vplyv príznakov sa analyzoval cez SHAP summary ploty."
+            ]
+          },
+          {
+            "heading": "Výsledky",
+            "body": [
+              "Na talianskom datasete modely fungovali výborne. V kategórii artikulácie dosiahli náhodné lesy 99,1 % presnosť s F1 skóre 0,992 a stopercentnou špecificitou. Pri fonácii samohlások dosiahlo SVM 97,8 % a pri čítaní 95,6 %.",
+              "Na španielskom datasete klesol každý model približne o dvadsať až dvadsaťpäť percentuálnych bodov. Najlepší výsledok pri artikulácii mali náhodné lesy so 74,5 %, pri čítaní SVM so 76,1 % a pri fonácii XGBoost so 76,0 %. Ani jeden model si nezachoval výkon naprieč oboma datasetmi.",
+              "SHAP analýza ukázala, že datasety sa neopierajú ani o tie isté príznaky. Na talianskych dátach dominoval spektrálny kontrast a Mel komponenty, nasledované MFCC koeficientmi, ZCR a jitterom. Na španielskych dátach bol najsilnejším prediktorom druhý formant, po ňom delta-MFCC komponenty, chroma príznaky a ukazovatele súvisiace s hlasitosťou ako RMS_Std a HNR."
+            ]
+          },
+          {
+            "heading": "Čo som sa naučil",
+            "body": [
+              "Výsledkom nie je tých 99 %. Výsledkom je rozdiel medzi datasetmi.",
+              "Model, ktorý dosiahne 99 % na jednom datasete a 75 % na druhom, sa nenaučil, ako znie Parkinsonova choroba — naučil sa, ako znie konkrétna nahrávacia miestnosť, mikrofón a jazyk. SHAP grafy to robia viditeľným: pri zmene datasetu sa model potichu začne opierať o úplne inú sadu príznakov. Samotné číslo presnosti na to neupozorní nijako. Uvidíš to až vtedy, keď model otestuješ inde.",
+              "Zmenilo mi to spôsob, akým čítam výsledky. Jedno vysoké skóre na jednom datasete je pre medicínsku aplikáciu takmer bezcenné, lebo tam model narazí na nahrávky z podmienok, aké nikdy nevidel. Poctivý záver práce preto nebol „strojové učenie deteguje Parkinsonovu chorobu\", ale „vie to, za podmienok, ktoré zatiaľ nemáme pod kontrolou\" — a ďalším krokom je trénovanie na väčších a pestrejších dátach, nie vyžmýkanie ďalšieho percenta z jedného datasetu."
+            ]
+          },
+          {
+            "heading": "Kam to smeruje ďalej",
+            "body": [
+              "Bakalárska práca sa končí tam, kde začína praktický problém: natrénovaný model v notebooku nevie použiť nikto. Moja diplomová práca, ktorú práve píšem, nadväzuje presne tu — zabaliť klasifikátor do API modulu, aby mu iné aplikácie vedeli poslať nahrávku a dostať späť predikciu. Tá istá doména, iný problém: už nie „funguje to?\", ale „ako to použije niekto ďalší?\"."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "cover": "Presnosť modelov naprieč datasetmi"
+      }
+    },
+    "parkinsons-detection-api": {
+      "title": "API modul pre detekciu Parkinsonovej choroby z hlasových príznakov pomocou strojového učenia",
+      "summary": "Diplomová práca, nadväzuje na moju bakalársku prácu — zabalenie natrénovaného klasifikátora do API modulu, aby ho vedeli použiť aj iné aplikácie. Rozpracované, detaily doplním po obhajobe.",
+      "role": "Výskum a implementácia",
+      "timeline": "2026 — súčasnosť",
+      "team": "Diplomová práca, TUKE",
+      "lead": "Nadväzuje na moju bakalársku prácu: natrénovaný model na detekciu Parkinsonovej choroby zabaľujem do API, ktoré vedia priamo volať aj iné aplikácie, namiesto toho, aby zostal osamote v notebooku.",
+      "atAGlance": [],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "Kde to aktuálne je",
+            "body": [
+              "Práca je rozpracovaná. Detaily architektúry, endpointov ani datasetov zatiaľ nezverejňujem — kontrola originality na TUKE (CRZP) porovnáva aj s verejne dostupnými zdrojmi. Po obhajobe pribudne na túto stránku plnohodnotný rozbor."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "cover": "Koncept riešenia"
+      }
+    }
+  },
+  "projectDetail": {
+    "back": "Späť",
+    "role": "Rola",
+    "timeline": "Časová os",
+    "team": "Tím",
+    "status": "Stav",
+    "visitLive": "Navštíviť stránku",
+    "viewGithub": "Zobraziť na GitHube",
+    "atAGlanceEyebrow": "Na prvý pohľad",
+    "galleryEyebrow": "Galéria",
+    "nextProject": "Nasledujúci projekt"
   },
   "contact": {
     "eyebrow": "03 — Kontakt",
     "title": "Poďme spolu niečo vytvoriť",
+    "subtitle": "Máš nápad na projekt, ktorý by som ti mohol postaviť, alebo ma chceš osloviť s pracovnou ponukou? Pokojne napíš.",
+    "infoEyebrow": "Nájdeš ma tu",
+    "emailLabel": "Napíš mi priamo",
     "form": {
       "name": "Meno",
+      "namePlaceholder": "Bill Gates",
       "email": "E-mail",
+      "emailPlaceholder": "vasemail@gmail.com",
       "message": "Správa",
+      "messagePlaceholder": "Napíš mi svoju myšlienku, nápad alebo ponuku…",
+      "required": "* —> povinné pole",
       "submit": "Odoslať správu",
       "sending": "Odosielam…",
       "success": "Správa bola odoslaná, ozvem sa čoskoro.",
-      "error": "Niečo sa pokazilo, skús to prosím znova."
+      "error": "Niečo sa pokazilo, skús to prosím znova.",
+      "errors": {
+        "name": "Zadaj svoje meno.",
+        "email": "Zadaj platnú e-mailovú adresu.",
+        "message": "Správa musí mať aspoň 10 znakov."
+      }
     }
   },
   "footer": {
-    "rights": "Všetky práva vyhradené."
+    "rights": "Všetky práva vyhradené.",
+    "backToTop": "Späť hore"
   },
   "notFound": {
     "title": "Stránka sa nenašla",

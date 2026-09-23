@@ -6,6 +6,7 @@ import { Container } from '../components/layout/Container';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { Field } from '../components/ui/Field';
 import { Button } from '../components/ui/Button';
+import { socials } from '../data/socials';
 import styles from './Contact.module.css';
 
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -17,15 +18,15 @@ export function Contact() {
   const { t } = useTranslation();
   const [status, setStatus] = useState<FormStatus>('idle');
   const [values, setValues] = useState({ name: '', email: '', message: '' });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<string[]>([]);
 
   const validate = () => {
-    const next: Record<string, string> = {};
-    if (!values.name.trim()) next.name = 'required';
-    if (!EMAIL_RE.test(values.email)) next.email = 'invalid';
-    if (values.message.trim().length < 10) next.message = 'tooShort';
+    const next: string[] = [];
+    if (!values.name.trim()) next.push('name');
+    if (!EMAIL_RE.test(values.email)) next.push('email');
+    if (values.message.trim().length < 10) next.push('message');
     setErrors(next);
-    return Object.keys(next).length === 0;
+    return next.length === 0;
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -45,6 +46,7 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           access_key: import.meta.env.VITE_WEB3FORMS_KEY,
+          subject: `Nová správa z bmlnr.com od ${values.name}`,
           ...values,
           botcheck: '',
         }),
@@ -64,52 +66,97 @@ export function Contact() {
       <Container>
         <Eyebrow>{t('contact.eyebrow')}</Eyebrow>
         <h2 className="t-heading-xl">{t('contact.title')}</h2>
+        <p className={`${styles.subtitle} t-body-m`}>{t('contact.subtitle')}</p>
 
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <input type="text" name="botcheck" className={styles.honeypot} tabIndex={-1} autoComplete="off" />
+        <div className={styles.layout}>
+          <form className={styles.form} onSubmit={handleSubmit} noValidate>
+            <input
+              type="text"
+              name="botcheck"
+              className={styles.honeypot}
+              tabIndex={-1}
+              autoComplete="off"
+            />
 
-          <Field
-            label={t('contact.form.name')}
-            name="name"
-            value={values.name}
-            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              setValues((v) => ({ ...v, name: e.target.value }))
-            }
-          />
-          <Field
-            label={t('contact.form.email')}
-            name="email"
-            type="email"
-            value={values.email}
-            onChange={(e: ChangeEvent<HTMLInputElement>) =>
-              setValues((v) => ({ ...v, email: e.target.value }))
-            }
-          />
-          <Field
-            label={t('contact.form.message')}
-            name="message"
-            as="textarea"
-            rows={5}
-            value={values.message}
-            onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
-              setValues((v) => ({ ...v, message: e.target.value }))
-            }
-          />
+            <Field
+              label={t('contact.form.name')}
+              name="name"
+              required
+              placeholder={t('contact.form.namePlaceholder')}
+              value={values.name}
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                setValues((v) => ({ ...v, name: e.target.value }))
+              }
+            />
+            <Field
+              label={t('contact.form.email')}
+              name="email"
+              type="email"
+              required
+              placeholder={t('contact.form.emailPlaceholder')}
+              value={values.email}
+              onChange={(e: ChangeEvent<HTMLInputElement>) =>
+                setValues((v) => ({ ...v, email: e.target.value }))
+              }
+            />
+            <Field
+              label={t('contact.form.message')}
+              name="message"
+              as="textarea"
+              rows={5}
+              required
+              placeholder={t('contact.form.messagePlaceholder')}
+              value={values.message}
+              onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
+                setValues((v) => ({ ...v, message: e.target.value }))
+              }
+            />
 
-          <Button disabled={status === 'submitting'}>
-            {status === 'submitting' ? t('contact.form.sending') : t('contact.form.submit')}
-          </Button>
+            <p className={`${styles.requiredNote} t-body-s`}>{t('contact.form.required')}</p>
 
-          {status === 'success' && <p className="t-body-s">{t('contact.form.success')}</p>}
-          {status === 'error' && <p className="t-body-s">{t('contact.form.error')}</p>}
-          {Object.keys(errors).length > 0 && (
-            <p className="t-body-s">{Object.values(errors).join(', ')}</p>
-          )}
+            <Button type="submit" disabled={status === 'submitting'}>
+              {status === 'submitting' ? t('contact.form.sending') : t('contact.form.submit')}
+            </Button>
 
-          <a href={`mailto:${CONTACT_EMAIL}`} className="t-mono-m">
-            {CONTACT_EMAIL}
-          </a>
-        </form>
+            {errors.map((field) => (
+              <p key={field} className={`${styles.error} t-body-s`}>
+                {t(`contact.form.errors.${field}`)}
+              </p>
+            ))}
+
+            {status === 'success' && (
+              <p className={`${styles.success} t-body-s`}>{t('contact.form.success')}</p>
+            )}
+            {status === 'error' && (
+              <p className={`${styles.error} t-body-s`}>{t('contact.form.error')}</p>
+            )}
+          </form>
+
+          <aside className={styles.info}>
+            <Eyebrow>{t('contact.infoEyebrow')}</Eyebrow>
+
+            <a href={`mailto:${CONTACT_EMAIL}`} className={styles.emailLink}>
+              <span className={`${styles.itemLabel} t-label-m`}>{t('contact.emailLabel')}</span>
+              <span className={`${styles.itemValue} t-mono-m`}>{CONTACT_EMAIL}</span>
+            </a>
+
+            <ul className={styles.socials}>
+              {socials.map((social) => (
+                <li key={social.label}>
+                  <a
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.socialLink}
+                  >
+                    <span className={`${styles.itemLabel} t-label-m`}>{social.label}</span>
+                    <span className={`${styles.itemValue} t-mono-s`}>{social.handle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        </div>
       </Container>
     </Section>
   );

@@ -1,5 +1,8 @@
+import type { MouseEvent } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
+import { scrollToSection } from '../../utils/scrollToSection';
 import styles from './MobileMenu.module.css';
 
 type MobileMenuProps = {
@@ -15,6 +18,14 @@ export function MobileMenu({ open, onClose, sectionIds, activeId }: MobileMenuPr
 
   if (!open) return null;
 
+  const handleClick = (id: string) => (event: MouseEvent) => {
+    onClose();
+    if (window.location.pathname === '/') {
+      event.preventDefault();
+      scrollToSection(id);
+    }
+  };
+
   return (
     <div className={styles.overlay}>
       <button
@@ -29,13 +40,13 @@ export function MobileMenu({ open, onClose, sectionIds, activeId }: MobileMenuPr
       <ul className={styles.links}>
         {sectionIds.map((id) => (
           <li key={id}>
-            <a
-              href={`#${id}`}
+            <Link
+              to={`/#${id}`}
               className={`t-heading-m ${activeId === id ? styles.active : ''}`}
-              onClick={onClose}
+              onClick={handleClick(id)}
             >
               {t(`nav.${id}`)}
-            </a>
+            </Link>
           </li>
         ))}
       </ul>

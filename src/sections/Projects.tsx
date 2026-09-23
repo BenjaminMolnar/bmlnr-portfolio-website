@@ -17,23 +17,51 @@ export function Projects() {
         <Eyebrow>{t('projects.eyebrow')}</Eyebrow>
         <h2 className="t-heading-xl">{t('projects.title')}</h2>
 
-        <div className={styles.grid}>
-          {projects.map((project) => (
-            <Link key={project.slug} to={`/project/${project.slug}`}>
-              <Card>
-                <h3 className="t-heading-m">
-                  {t(`projects.${project.slug}.title`, { defaultValue: project.slug })}
-                </h3>
-                <p className="t-body-s">
-                  {t(`projects.${project.slug}.summary`, { defaultValue: '' })}
-                </p>
-                <div className={styles.tags}>
-                  {project.tech.map((tech) => (
-                    <Tag key={tech}>{tech}</Tag>
-                  ))}
+        <div className={styles.list}>
+          {projects.map((project, index) => (
+            <Card key={project.slug}>
+              <article className={styles.project}>
+                <img src={project.cover} alt="" className={styles.cover} />
+
+                <div className={styles.body}>
+                  <p className={`${styles.meta} t-mono-s`}>
+                    {String(index + 1).padStart(2, '0')} · {project.year} ·{' '}
+                    {t(`projects.status.${project.status}`)}
+                  </p>
+
+                  <h3 className="t-heading-l">{t(`projects.${project.slug}.title`)}</h3>
+
+                  <p className={`${styles.summary} t-body-m`}>
+                    {t(`projects.${project.slug}.summary`)}
+                  </p>
+
+                  <div className={styles.tags}>
+                    {project.tech.map((tech) => (
+                      <Tag key={tech}>{tech}</Tag>
+                    ))}
+                  </div>
+
+                  <div className={styles.actions}>
+                    {project.links.live && (
+                      <a
+                        href={project.links.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${styles.details} t-label-m`}
+                      >
+                        {t('projects.visitWebsite')} →
+                      </a>
+                    )}
+                    <Link
+                      to={`/project/${project.slug}`}
+                      className={`${styles.details} t-label-m`}
+                    >
+                      {t('projects.viewDetails')} →
+                    </Link>
+                  </div>
                 </div>
-              </Card>
-            </Link>
+              </article>
+            </Card>
           ))}
         </div>
       </Container>

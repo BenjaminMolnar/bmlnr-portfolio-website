@@ -8,7 +8,7 @@
   "hero": {
     "status": "Open to new opportunities",
     "roles": ["Full-stack developer", "Frontend developer", "Data Science"],
-    "lead": "I build web applications from start to finish.",
+    "lead": "Computer science student focused on machine learning, who enjoys building the rest of the stack just as much.",
     "cta": {
       "projects": "View projects",
       "cv": "Download CV"
@@ -16,27 +16,300 @@
   },
   "about": {
     "eyebrow": "01 — About",
-    "title": "About me"
+    "title": "A bit about me",
+    "introEyebrow": "Introduction",
+    "intro": [
+      "I'm a computer science student from Košice, currently working on my master's thesis. University gave me a solid general foundation, but I focused both my bachelor's and master's theses on machine learning — the area I enjoy most. That said, I equally enjoy working on frontends, backends, and presenting projects online. During my Erasmus exchange in Lisbon, I worked with the Odoo ERP system and did data analysis in MySQL and Pentaho BI. Outside of coding, I play competitive tennis and run.",
+      "My main project is Gemer Grand Slam — a platform for an international amateur tennis circuit held across Slovakia and Hungary, built on a full custom backend with an admin panel for organizers to manage results and photo galleries. I'm currently building an automatic seeding system for fair tournament brackets, and the whole app is containerized with an eye toward eventually offering it as a service to other tournament organizers.",
+      "Beyond that, I designed and built the website you're currently on, as well as a presentation site for J-Elkor, a family-run electrical installation company — the goal there was simply to give their services more visibility in the local market."
+    ],
+    "educationEyebrow": "Education",
+    "education": [
+      { "years": "2018 – 2022", "title": "Gymnázium P. J. Šafárika v Rožňave", "subtitle": "Secondary school" },
+      { "years": "2022 – 2025", "title": "Technical University of Košice", "subtitle": "Bc. — Computer Science" },
+      { "years": "2025 – 2026", "title": "Instituto Superior Técnico, Lisbon", "subtitle": "Erasmus semester" },
+      { "years": "2025 – 2027", "title": "Technical University of Košice", "subtitle": "Ing. — Computer Science" }
+    ],
+    "languagesEyebrow": "Languages",
+    "languages": [
+      { "name": "Hungarian", "level": "Native", "percent": 100 },
+      { "name": "Slovak", "level": "C2 — Fluent", "percent": 92 },
+      { "name": "English", "level": "B2 — Upper Intermediate", "percent": 65 }
+    ],
+    "languagesNote": "Levels shown as CEFR",
+    "softSkillsEyebrow": "Soft skills",
+    "softSkills": ["Problem solving", "Teamwork", "Communication", "Adaptability", "Time management", "Critical thinking", "Self-learning", "Analytical thinking"],
+    "certificatesEyebrow": "Certificates",
+    "certificates": [
+      { "years": "2020", "title": "CCNA Routing and Switching", "subtitle": "Cisco Networking Academy" },
+      { "years": "2022", "title": "ECDL Certificate (M2, M3, M4, M7)", "subtitle": "European Computer Driving Licence" }
+    ],
+    "techStackEyebrow": "Tech stack",
+    "techStackLanguages": "Languages",
+    "techStackFrameworks": "Frameworks",
+    "techStackTools": "Tools"
   },
   "projects": {
     "eyebrow": "02 — Projects",
-    "title": "Projects"
+    "title": "Selected work",
+    "viewDetails": "View details",
+    "visitWebsite": "Visit website",
+    "coverPlaceholder": "screenshot",
+    "status": {
+      "in-progress": "In progress",
+      "in-design": "In design",
+      "pre-launch": "Ready to launch",
+      "completed": "Completed"
+    },
+    "gemer-grand-slam": {
+      "title": "Gemer Grand Slam",
+      "summary": "Full-stack platform for an international amateur tennis circuit in the historical Gemer region spanning Slovakia and Hungary. Public results, standings and brackets, plus a back-office organisers use to run the events.",
+      "role": "Design & full-stack",
+      "timeline": "2026 — present",
+      "team": "Solo project",
+      "lead": "A tournament platform for an international amateur tennis circuit in the Gemer region. Spectators can check results and standings once they're published after each tournament, and organisers run the whole event from a back-office instead of a Facebook page.",
+      "atAGlance": [
+        { "label": "Frontend", "value": "React 19 · TypeScript · Vite · Tailwind CSS · React Router · TanStack Query · i18next" },
+        { "label": "Backend", "value": "Java 21 · Spring Boot 3.5 · Spring Data JPA · Flyway · Bean Validation" },
+        { "label": "Database", "value": "PostgreSQL 17" },
+        { "label": "Infra", "value": "Docker Compose" }
+      ],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "The problem",
+            "body": [
+              "An amateur circuit spread across two countries had no dedicated place to keep everyone informed. Draws and results were shared through the organisation's Facebook page, and standings were recalculated by hand. Nobody outside the venue knew what was happening until it was over."
+            ]
+          },
+          {
+            "heading": "What I built",
+            "body": [
+              "A public site where anyone can browse results, player profiles, tournament brackets and a photo gallery for the circuit, plus an admin account organisers use to manage tournaments, enter results and update the gallery. It also includes an automatic seeding system that generates fair brackets for singles and doubles."
+            ]
+          },
+          {
+            "heading": "How it works",
+            "body": [
+              "A React front end talks to a Spring Boot REST API, documented with Swagger. Server state is handled by TanStack Query rather than hand-rolled fetching, which keeps caching and refetching out of the components. Data lives in PostgreSQL behind Spring Data JPA, with the schema versioned in Flyway migrations so the database can be rebuilt from scratch at any time. Request payloads are checked with Bean Validation before they reach the service layer. The repository is split into backend/ and frontend/, with the backend organised by domain rather than by technical layer, and the whole stack runs from a single Docker Compose file. The plan is to keep building it out so it can be reused by other tournament organisers — eventually as a SaaS product rather than a one-off site."
+            ]
+          },
+          {
+            "heading": "What I learned",
+            "subsections": [
+              {
+                "heading": "Design",
+                "body": [
+                  "Before writing any code I planned the whole thing in Figma — but since this was my first real project, I didn't yet know how components and variables actually worked, so the first weeks were more about learning the tool than the design. Once that clicked, it paid for itself: consolidating 58 components down to ~20 and 521 ad-hoc colours into 8 named tokens meant the design mapped almost directly onto Tailwind's @theme layer, and building the tournament page even caught a missing court-count field early."
+                ]
+              },
+              {
+                "heading": "Backend",
+                "body": [
+                  "Everything about the backend was new to me going in — Spring Boot, structuring a Java application, and how to actually connect PostgreSQL tables to Java classes through entities, repositories, services, mappers and DTOs. I built that same set of files for every domain (seasons, venues, players, tournaments...) until the pattern stopped being unfamiliar and became something I could apply without having to relearn it each time."
+                ]
+              },
+              {
+                "heading": "Frontend",
+                "body": [
+                  "The frontend was just as new — I'd never worked with React, Tailwind, or a token-based theming system before this project. Building every page, component, hook and route from scratch taught me a whole set of patterns I didn't have going in, and working with TanStack Query changed how I think about \"server data\" versus local component state."
+                ]
+              },
+              {
+                "heading": "Environment",
+                "body": [
+                  "Some of the earliest bugs had nothing to do with my code — a leftover VS Code extension had quietly rewritten my terminal profile to point JAVA_HOME at a root-only path, and WSL2 would occasionally stop forwarding localhost after the machine slept. Neither was a logic bug, but both taught me to read the actual error instead of assuming the fault was in my own code."
+                ]
+              },
+              {
+                "heading": "Product thinking",
+                "body": [
+                  "Not every planned feature survives contact with how the sport is actually run — I built a full public registration form before realising players still have to pay their entry fee in person, making the online step pure duplicate work. Cutting a feature I'd already built was the better call than shipping it anyway."
+                ]
+              }
+            ],
+            "body": [
+              "The project is still going — starting the admin interface next, so more lessons will probably land here."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "cover": "Public results and standings"
+      }
+    },
+    "j-elkor": {
+      "title": "J-Elkor",
+      "summary": "A one-page site for a family electrical contracting company with thirty years behind it. Six services, a photo gallery of finished work, and two ways to get in touch — a call button and a form that goes straight to the owner's inbox.",
+      "role": "Design & development",
+      "timeline": "2026",
+      "team": "Solo, for a client",
+      "lead": "A presentation site for a family-run electrical contracting company. The goal is visibility — so that when someone around Rožňava needs electrical work done, J-Elkor is the name that comes to mind.",
+      "atAGlance": [
+        { "label": "Frontend", "value": "React · TypeScript · Vite · React Router · Tailwind CSS" },
+        { "label": "Forms", "value": "Web3Forms" },
+        { "label": "Backend", "value": "None — fully static" },
+        { "label": "Content", "value": "Hardcoded in the repo, no CMS" }
+      ],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "The problem",
+            "body": [
+              "The company has thirty years of work behind it and no website. Customers find them by word of mouth, which works locally but does not travel. They needed something that shows what they do, proves they are qualified, and makes it easy to get in touch — a simple, low-maintenance presentation rather than a complex site with more moving parts than the business needs."
+            ]
+          },
+          {
+            "heading": "What I built",
+            "body": [
+              "A single scrolling page with six services, a short company history, a photo gallery and a footer with all the legal details. Each service also gets its own subpage at /sluzby/:slug with its own gallery and call-to-action. The call button opens a modal with the number as a tel: link — one tap on mobile calls the company right away — plus a copy button as a fallback on desktop, where tel: links often go nowhere. The contact form posts to Web3Forms and lands in the owner's inbox."
+            ]
+          },
+          {
+            "heading": "How it works",
+            "body": [
+              "Static React application, no backend and no database. Content lives in the repository as typed constants, so updating a service means editing a file and pushing. Six service subpages fall into three layout templates rather than one shared component — Elektroinštalácie and Výkopové práce share one structure, Bleskozvody and NN prípojky another, and Zabezpečovacie systémy and Vrátniky the third, documented in a separate design spec. Navigation on the home page uses scroll-spy — the active section is detected with IntersectionObserver and marked with a green bar under the matching menu item. Brand colour and typography are set once in the Tailwind config, so the whole site can be re-skinned from one place."
+            ]
+          },
+          {
+            "heading": "What I learned",
+            "body": [
+              "The interesting problem here was not technical. A contractor's site has one job — get someone to call — and every decision had to be checked against that. The call modal is the clearest example: a tel: link alone works on a phone and silently does nothing on a desktop, so it needed a copy-to-clipboard fallback. No device detection, no JavaScript branching — just two options side by side, each covering what the other misses."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "cover": "Homepage hero with call-to-action"
+      }
+    },
+    "parkinsons-voice-biomarkers": {
+      "title": "Parkinson's Disease Prediction from Voice Biomarkers",
+      "summary": "Bachelor's thesis. Six classification models trained on acoustic features extracted from voice recordings of 162 speakers across two datasets, in Italian and Spanish. Accuracy reached 99% on one dataset and dropped to 75% on the other — which turned out to be the most interesting result of the whole thing.",
+      "role": "Research & implementation",
+      "timeline": "Oct 2024 — May 2025",
+      "team": "Bachelor's thesis, TUKE",
+      "lead": "Can a machine learning model tell whether someone has Parkinson's disease just from the sound of their voice? Up to 70–90% of patients develop hypokinetic dysarthria, a characteristic speech change — so the signal is there. The question is whether a model can pick it up reliably.",
+      "atAGlance": [
+        { "label": "Language", "value": "Python" },
+        { "label": "ML", "value": "scikit-learn · XGBoost" },
+        { "label": "Audio", "value": "librosa" },
+        { "label": "Analysis", "value": "SHAP · NumPy · pandas" },
+        { "label": "Models", "value": "Decision Tree · KNN · Logistic Regression · Random Forest · SVM · XGBoost" }
+      ],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "The question",
+            "body": [
+              "Parkinson's disease is diagnosed clinically, and its early stages are hard to spot. But the disease affects speech: most patients develop hypokinetic dysarthria, which shows up as reduced volume, monotone pitch and irregular rhythm. Those are measurable properties of an audio signal. The thesis asked a narrow version of the question: given short voice recordings and classical machine learning, how accurately can a model separate patients from healthy speakers — and does that accuracy survive a change of dataset?"
+            ]
+          },
+          {
+            "heading": "The data",
+            "body": [
+              "Two datasets, 162 speakers in total. The Italian one has 50 participants — 22 healthy and 28 diagnosed — recorded in a quiet room under a standardised protocol: reading a phonetically balanced text, repeating the syllables \"pa\" and \"ta\", sustaining the vowels a, e, i, o, u, and reading words and sentences. The Spanish one has 112 native Castilian speakers — 58 healthy and 54 with clinically confirmed Parkinson's — doing sustained vowels, sixteen memorised phrases, rapid \"pa-ta-ka\" repetition, and a free monologue describing a picture.",
+              "Rather than pooling everything, the recordings were split into three task categories and each was evaluated separately: articulation of words and syllables, reading sentences and texts, and vowel phonation. Speaking tasks are not interchangeable, and mixing them would have hidden which one actually carries the signal."
+            ]
+          },
+          {
+            "heading": "Method",
+            "body": [
+              "From each recording librosa extracted a set of acoustic features: MFCC coefficients and their deltas, Mel spectrograms, chroma features, spectral contrast, zero crossing rate, loudness, jitter, shimmer, HNR, fundamental frequency and RMS energy, together with their means and standard deviations. Missing values were imputed with the column mean and everything was standardised with StandardScaler, since the raw features span wildly different ranges.",
+              "The train/test split needed care. Splitting recordings at random would put the same speaker on both sides and inflate the score, so the split was done at participant level — 80/20 by person, stratified to keep the class balance — and each speaker's recordings followed them. Six models were compared: Decision Tree, KNN, Logistic Regression, Random Forest, SVM and XGBoost, each tuned with GridSearch and validated with 5-fold cross-validation. Every model was run over ten independent iterations and the reported numbers are averages. Feature influence was analysed with SHAP summary plots."
+            ]
+          },
+          {
+            "heading": "Results",
+            "body": [
+              "On the Italian dataset the models performed excellently. In the articulation category Random Forest reached 99.1% accuracy with an F1 of 0.992 and perfect specificity. Vowel phonation gave SVM 97.8%, and reading tasks 95.6%.",
+              "On the Spanish dataset every model dropped by roughly twenty to twenty-five percentage points. The best result in articulation was Random Forest at 74.5%; reading peaked at 76.1% with SVM, and phonation at 76.0% with XGBoost. Not a single model kept its performance across both datasets.",
+              "SHAP analysis showed the two datasets do not even lean on the same features. On the Italian data spectral contrast and Mel components dominated, followed by MFCC coefficients, ZCR and jitter. On the Spanish data the strongest predictor was the second formant, followed by delta-MFCC components, chroma features and loudness-related measures such as RMS standard deviation and HNR."
+            ]
+          },
+          {
+            "heading": "What I learned",
+            "body": [
+              "The 99% is not the result. The gap between the two datasets is.",
+              "A model that scores 99% on one dataset and 75% on another has not learned what Parkinson's sounds like — it has learned what that particular recording room, microphone and language sound like. The SHAP plots make it visible: change the dataset and the model quietly starts relying on an entirely different set of features. Nothing in the accuracy number warns you about this. You only see it when you test somewhere else.",
+              "That reframed how I read results. A single high score on a single dataset is close to meaningless for a medical application, where the model will meet recordings made in conditions it has never seen. The honest conclusion of the thesis was therefore not \"machine learning detects Parkinson's\" but \"it can, under conditions we do not yet control\" — and the next step is training on larger, more varied data rather than squeezing another percent out of one dataset."
+            ]
+          },
+          {
+            "heading": "Where it goes next",
+            "body": [
+              "The thesis ends where the practical problem starts: a trained model sitting in a notebook is not usable by anyone. My master's thesis, in progress, picks it up from there — packaging the classifier as an API module so that other applications can send a recording and get a prediction back. Same domain, different problem: no longer \"does it work?\" but \"how does someone else use it?\""
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "cover": "Model accuracy across both datasets"
+      }
+    },
+    "parkinsons-detection-api": {
+      "title": "API Module for Parkinson's Disease Detection from Voice Features Using Machine Learning",
+      "summary": "Master's thesis, building on my bachelor's work — packaging the trained classifier as an API module so other applications can use it. In progress, details to follow after the defence.",
+      "role": "Research & implementation",
+      "timeline": "2026 — present",
+      "team": "Master's thesis, TUKE",
+      "lead": "A follow-up to my bachelor's thesis: turning a trained Parkinson's detection model into an API that other applications can call directly, instead of a model sitting alone in a notebook.",
+      "atAGlance": [],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "Where it stands",
+            "body": [
+              "The thesis is in progress. I'm not publishing architecture, endpoint or dataset details before it is submitted and defended — TUKE's originality check (CRZP) compares against publicly available sources. This page will get a full write-up once the thesis is defended."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "cover": "Concept overview"
+      }
+    }
+  },
+  "projectDetail": {
+    "back": "Back",
+    "role": "Role",
+    "timeline": "Timeline",
+    "team": "Team",
+    "status": "Status",
+    "visitLive": "Visit live site",
+    "viewGithub": "View on GitHub",
+    "atAGlanceEyebrow": "At a glance",
+    "galleryEyebrow": "Gallery",
+    "nextProject": "Next project"
   },
   "contact": {
     "eyebrow": "03 — Contact",
     "title": "Let's build something together",
+    "subtitle": "Have an idea for a project you'd like me to build, or a job opportunity in mind? Feel free to reach out.",
+    "infoEyebrow": "Find me here",
+    "emailLabel": "Email me directly",
     "form": {
       "name": "Name",
+      "namePlaceholder": "Bill Gates",
       "email": "Email",
+      "emailPlaceholder": "exampleemail@gmail.com",
       "message": "Message",
+      "messagePlaceholder": "Write me your idea, thought, or offer…",
+      "required": "* —> required field",
       "submit": "Send message",
       "sending": "Sending…",
       "success": "Message sent, I'll get back to you soon.",
-      "error": "Something went wrong, please try again."
+      "error": "Something went wrong, please try again.",
+      "errors": {
+        "name": "Please enter your name.",
+        "email": "Please enter a valid email address.",
+        "message": "Message needs at least 10 characters."
+      }
     }
   },
   "footer": {
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top"
   },
   "notFound": {
     "title": "Page not found",

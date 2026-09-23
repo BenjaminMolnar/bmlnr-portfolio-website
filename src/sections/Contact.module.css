@@ -1,9 +1,22 @@
+.subtitle {
+  margin-top: var(--s-12);
+  max-width: 62ch;
+  color: var(--text-2);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: var(--s-48);
+  margin-top: var(--s-40);
+  align-items: center;
+}
+
 .form {
   display: flex;
   flex-direction: column;
   gap: var(--s-20);
   max-width: 520px;
-  margin-top: var(--s-40);
 }
 
 .honeypot {
@@ -12,4 +25,75 @@
   width: 1px;
   height: 1px;
   opacity: 0;
+}
+
+.requiredNote {
+  color: var(--danger);
+}
+
+.error {
+  color: var(--accent-light);
+}
+
+.success {
+  color: var(--accent-light);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-12);
+  margin-top: calc(var(--s-32) * -1);
+}
+
+.socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s-12);
+}
+
+.emailLink,
+.socialLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-16);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--bg-surface);
+  transition: border-color 0.15s ease;
+}
+
+.emailLink {
+  margin-top: var(--s-4);
+}
+
+.emailLink:hover,
+.socialLink:hover {
+  border-color: var(--accent-light);
+}
+
+.itemLabel {
+  color: var(--text);
+}
+
+.itemValue {
+  color: var(--text-muted);
+  word-break: break-all;
+}
+
+.emailLink:hover .itemValue,
+.socialLink:hover .itemValue {
+  color: var(--accent-light);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: var(--s-32);
+  }
+
+  .form {
+    max-width: none;
+  }
 }
