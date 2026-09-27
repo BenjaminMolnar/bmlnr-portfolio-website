@@ -9,6 +9,8 @@ html, body {
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+  overflow-x: clip;
 }
 
 body {
@@ -17,11 +19,23 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
-img, svg {
+img, svg, video {
   display: block;
   max-width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 a {
@@ -48,10 +62,32 @@ h1, h2, h3, h4, p {
 }
 
 section {
-  scroll-margin-top: calc(var(--nav-top) + 80px);
+  scroll-margin-top: 84px; /* 12px nav top + 56px nav height + 16px medzera */
+}
+
+@media (min-width: 768px) {
+  section {
+    scroll-margin-top: calc(var(--nav-top) + 80px);
+  }
 }
 
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--s-16);
+  z-index: 300;
+  padding: var(--s-12) var(--s-20);
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-radius: var(--r-sm);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus-visible {
+  top: var(--s-16);
 }

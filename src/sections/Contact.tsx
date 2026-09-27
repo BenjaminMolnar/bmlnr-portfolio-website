@@ -83,6 +83,9 @@ export function Contact() {
               name="name"
               required
               placeholder={t('contact.form.namePlaceholder')}
+              autoComplete="name"
+              autoCapitalize="words"
+              enterKeyHint="next"
               value={values.name}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setValues((v) => ({ ...v, name: e.target.value }))
@@ -94,6 +97,12 @@ export function Contact() {
               type="email"
               required
               placeholder={t('contact.form.emailPlaceholder')}
+              autoComplete="email"
+              inputMode="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="next"
               value={values.email}
               onChange={(e: ChangeEvent<HTMLInputElement>) =>
                 setValues((v) => ({ ...v, email: e.target.value }))
@@ -106,6 +115,7 @@ export function Contact() {
               rows={5}
               required
               placeholder={t('contact.form.messagePlaceholder')}
+              enterKeyHint="send"
               value={values.message}
               onChange={(e: ChangeEvent<HTMLTextAreaElement>) =>
                 setValues((v) => ({ ...v, message: e.target.value }))
@@ -118,18 +128,20 @@ export function Contact() {
               {status === 'submitting' ? t('contact.form.sending') : t('contact.form.submit')}
             </Button>
 
-            {errors.map((field) => (
-              <p key={field} className={`${styles.error} t-body-s`}>
-                {t(`contact.form.errors.${field}`)}
-              </p>
-            ))}
+            <div aria-live="polite">
+              {errors.map((field) => (
+                <p key={field} className={`${styles.error} t-body-s`}>
+                  {t(`contact.form.errors.${field}`)}
+                </p>
+              ))}
 
-            {status === 'success' && (
-              <p className={`${styles.success} t-body-s`}>{t('contact.form.success')}</p>
-            )}
-            {status === 'error' && (
-              <p className={`${styles.error} t-body-s`}>{t('contact.form.error')}</p>
-            )}
+              {status === 'success' && (
+                <p className={`${styles.success} t-body-s`}>{t('contact.form.success')}</p>
+              )}
+              {status === 'error' && (
+                <p className={`${styles.error} t-body-s`}>{t('contact.form.error')}</p>
+              )}
+            </div>
           </form>
 
           <aside className={styles.info}>

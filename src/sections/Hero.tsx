@@ -15,22 +15,13 @@ export function Hero() {
     <Section id="home">
       <Container>
         <div className={styles.layout}>
-          <div className={styles.hero}>
-            <p className={`${styles.status} t-label-s`}>{t('hero.status')}</p>
-            <h1 className="t-display-xl">Benjamin Molnár</h1>
-            <p className={`${styles.role} t-heading-m`}>
-              {role}
-              <span className={styles.caret} aria-hidden="true" />
-            </p>
-            <p className={`${styles.lead} t-body-l`}>{t('hero.lead')}</p>
-
-            <div className={styles.actions}>
-              <Button href="#projects">{t('hero.cta.projects')}</Button>
-              <Button variant="secondary" href={cvHref}>
-                {t('hero.cta.cv')}
-              </Button>
-            </div>
-          </div>
+          <p className={`${styles.status} t-label-s`}>{t('hero.status')}</p>
+          <h1 className={`${styles.name} t-display-xl`}>Benjamin Molnár</h1>
+          <p className={`${styles.role} t-heading-m`}>
+            {role}
+            <span className={styles.caret} aria-hidden="true" />
+          </p>
+          <p className={`${styles.lead} t-body-l`}>{t('hero.lead')}</p>
 
           <img
             src="/images/cover_photo.PNG"
@@ -39,6 +30,13 @@ export function Hero() {
             width={400}
             height={400}
           />
+
+          <div className={styles.actions}>
+            <Button href="#projects">{t('hero.cta.projects')}</Button>
+            <Button variant="secondary" href={cvHref}>
+              {t('hero.cta.cv')}
+            </Button>
+          </div>
         </div>
       </Container>
     </Section>

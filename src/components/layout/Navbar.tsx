@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { useScrollSpy } from '../../hooks/useScrollSpy';
 import { scrollToSection } from '../../utils/scrollToSection';
+import { projects } from '../../data/projects';
 import { MobileMenu } from './MobileMenu';
 import styles from './Navbar.module.css';
 
@@ -34,7 +35,7 @@ export function Navbar() {
 
         <ul className={styles.links}>
           {SECTION_IDS.map((id) => (
-            <li key={id}>
+            <li key={id} className={id === 'projects' ? styles.hasDropdown : undefined}>
               <Link
                 to={`/#${id}`}
                 className={`${styles.link} t-label-m ${activeId === id ? styles.active : ''}`}
@@ -42,6 +43,20 @@ export function Navbar() {
               >
                 {t(`nav.${id}`)}
               </Link>
+
+              {id === 'projects' && (
+                <div className={styles.dropdown}>
+                  <ul className={styles.dropdownCard}>
+                    {projects.map((project) => (
+                      <li key={project.slug}>
+                        <Link to={`/project/${project.slug}`} className="t-body-s">
+                          {t(`projects.${project.slug}.title`)}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </li>
           ))}
         </ul>
@@ -67,8 +82,9 @@ export function Navbar() {
           <button
             type="button"
             className={styles.hamburger}
-            aria-label="Menu"
+            aria-label={t('nav.openMenu')}
             aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
             onClick={() => setMenuOpen(true)}
           >
             <span />

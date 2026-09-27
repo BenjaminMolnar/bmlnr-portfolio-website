@@ -46,13 +46,13 @@
 }
 
 /* Typografický rebríček — desktopové veľkosti, veľké nadpisy škálujú cez clamp() */
-.t-display-xl { font: 600 76px/84px var(--font-sans); letter-spacing: -0.02em; font-size: clamp(40px, 5.3vw, 76px); }
-.t-display-l  { font: 600 56px/64px var(--font-sans); letter-spacing: -0.015em; }
-.t-heading-xl { font: 600 44px/52px var(--font-sans); letter-spacing: -0.01em; font-size: clamp(30px, 3.1vw, 44px); }
-.t-heading-l  { font: 600 32px/40px var(--font-sans); letter-spacing: -0.005em; }
-.t-heading-m  { font: 600 24px/32px var(--font-sans); letter-spacing: -0.003em; }
+.t-display-xl { font: 600 76px/84px var(--font-sans); letter-spacing: -0.02em; font-size: clamp(38px, 10vw, 76px); text-wrap: balance; hyphens: auto; }
+.t-display-l  { font: 600 56px/64px var(--font-sans); letter-spacing: -0.015em; font-size: clamp(30px, 8vw, 56px); text-wrap: balance; hyphens: auto; }
+.t-heading-xl { font: 600 44px/52px var(--font-sans); letter-spacing: -0.01em; font-size: clamp(28px, 7vw, 44px); text-wrap: balance; hyphens: auto; }
+.t-heading-l  { font: 600 32px/40px var(--font-sans); letter-spacing: -0.005em; font-size: clamp(22px, 5.5vw, 32px); text-wrap: balance; hyphens: auto; }
+.t-heading-m  { font: 600 24px/32px var(--font-sans); letter-spacing: -0.003em; font-size: clamp(19px, 4.5vw, 24px); }
 .t-heading-s  { font: 600 18px/26px var(--font-sans); }
-.t-body-l     { font: 400 18px/30px var(--font-sans); }
+.t-body-l     { font: 400 18px/30px var(--font-sans); text-wrap: pretty; }
 .t-body-m     { font: 400 16px/26px var(--font-sans); }
 .t-body-s     { font: 400 14px/22px var(--font-sans); }
 .t-label-m    { font: 500 15px/20px var(--font-sans); }

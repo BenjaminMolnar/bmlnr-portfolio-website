@@ -87,10 +87,17 @@
   color: var(--accent-light);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
   .layout {
     grid-template-columns: 1fr;
     gap: var(--s-32);
+  }
+
+  /* na mobile ide priamy kontakt pred formulár — jeden klik na mailto:
+     je pre väčšinu ľudí na telefóne rýchlejší než vypĺňanie troch polí */
+  .info {
+    order: -1;
+    margin-top: 0;
   }
 
   .form {

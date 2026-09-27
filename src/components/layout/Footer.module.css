@@ -1,7 +1,8 @@
 .footer {
   background: var(--bg-base);
   border-top: 1px solid var(--border-soft);
-  padding: var(--s-32) 0;
+  padding-top: var(--s-32);
+  padding-bottom: calc(var(--s-32) + env(safe-area-inset-bottom, 0px));
   color: var(--text-muted);
 }
 
@@ -42,7 +43,7 @@
   border-color: var(--accent-light);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .row {
     grid-template-columns: 1fr;
     justify-items: center;

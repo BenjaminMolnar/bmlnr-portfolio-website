@@ -82,7 +82,7 @@
   margin-top: var(--s-20);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
   .top,
   .grid {
     grid-template-columns: 1fr;

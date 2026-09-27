@@ -1,5 +1,18 @@
 .container {
+  width: 100%;
   max-width: var(--container);
   margin: 0 auto;
-  padding: 0 var(--s-24);
+  padding-inline: var(--s-20);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--s-32);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-inline: 40px;
+  }
 }

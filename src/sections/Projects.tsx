@@ -5,11 +5,14 @@ import { Container } from '../components/layout/Container';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { Card } from '../components/ui/Card';
 import { Tag } from '../components/ui/Tag';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { projects } from '../data/projects';
 import styles from './Projects.module.css';
 
 export function Projects() {
   const { t } = useTranslation();
+  const isMobile = useMediaQuery('(max-width: 767px)');
+  const maxTags = isMobile ? 3 : 5;
 
   return (
     <Section id="projects">
@@ -36,9 +39,14 @@ export function Projects() {
                   </p>
 
                   <div className={styles.tags}>
-                    {project.tech.map((tech) => (
+                    {project.tech.slice(0, maxTags).map((tech) => (
                       <Tag key={tech}>{tech}</Tag>
                     ))}
+                    {project.tech.length > maxTags && (
+                      <span className={`${styles.moreTag} t-label-s`}>
+                        +{project.tech.length - maxTags}
+                      </span>
+                    )}
                   </div>
 
                   <div className={styles.actions}>
@@ -47,14 +55,14 @@ export function Projects() {
                         href={project.links.live}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`${styles.details} t-label-m`}
+                        className={`${styles.details} ${styles.aboveStretch} t-label-m`}
                       >
                         {t('projects.visitWebsite')} →
                       </a>
                     )}
                     <Link
                       to={`/project/${project.slug}`}
-                      className={`${styles.details} t-label-m`}
+                      className={`${styles.details} ${styles.stretched} t-label-m`}
                     >
                       {t('projects.viewDetails')} →
                     </Link>

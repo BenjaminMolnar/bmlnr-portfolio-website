@@ -6,12 +6,17 @@
 }
 
 .control {
+  min-height: 52px;
   background: var(--bg-raised);
   border: 1px solid var(--border);
   border-radius: var(--r-sm);
   padding: var(--s-12) var(--s-16);
   color: var(--text);
   resize: vertical;
+}
+
+textarea.control {
+  min-height: 140px;
 }
 
 .control:focus {

@@ -3,7 +3,10 @@
     "home": "Domov",
     "about": "O mne",
     "projects": "Projekty",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "skipToContent": "Preskočiť na obsah",
+    "openMenu": "Otvoriť menu",
+    "closeMenu": "Zavrieť menu"
   },
   "hero": {
     "status": "Otvorený novým príležitostiam",

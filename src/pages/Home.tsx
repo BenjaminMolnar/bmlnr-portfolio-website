@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { Hero } from '../sections/Hero';
@@ -8,6 +9,7 @@ import { Projects } from '../sections/Projects';
 import { Contact } from '../sections/Contact';
 
 export function Home() {
+  const { t } = useTranslation();
   const location = useLocation();
 
   useEffect(() => {
@@ -17,8 +19,11 @@ export function Home() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        {t('nav.skipToContent')}
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Hero />
         <About />
         <Projects />

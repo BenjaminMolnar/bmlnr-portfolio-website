@@ -49,8 +49,11 @@ export function ProjectDetail() {
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        {t('nav.skipToContent')}
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <Container>
           <div className={styles.page}>
             <Link to="/" className={`${styles.back} t-label-m`}>

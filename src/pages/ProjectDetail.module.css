@@ -1,10 +1,18 @@
 .page {
-  padding-top: var(--s-120);
+  padding-top: 96px;
   padding-bottom: var(--s-80);
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding-top: var(--s-120);
+  }
 }
 
 .back {
   display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text-2);
   margin-bottom: var(--s-32);
   transition: color 0.15s ease;
@@ -51,8 +59,16 @@
 
 .actions {
   display: flex;
-  gap: var(--s-16);
+  flex-direction: column;
+  gap: var(--s-12);
   margin-bottom: var(--s-40);
+}
+
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    gap: var(--s-16);
+  }
 }
 
 .cover {
@@ -164,7 +180,7 @@
   color: var(--text);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .meta {
     grid-template-columns: repeat(2, auto);
   }

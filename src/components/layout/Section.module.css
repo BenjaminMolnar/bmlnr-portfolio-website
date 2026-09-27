@@ -1,6 +1,12 @@
 .section {
   background: var(--bg-base);
-  padding: var(--s-120) 0;
+  padding-block: 72px;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: var(--s-120);
+  }
 }
 
 .alt {

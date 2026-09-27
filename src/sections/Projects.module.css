@@ -6,6 +6,7 @@
 }
 
 .project {
+  position: relative;
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: var(--s-32);
@@ -38,7 +39,12 @@
 .tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--s-8);
+}
+
+.moreTag {
+  color: var(--text-muted);
 }
 
 .actions {
@@ -64,9 +70,33 @@
   border-color: var(--accent-light);
 }
 
-@media (max-width: 768px) {
+/* celá karta je klikateľná cez "Zobraziť detail" (stretched link);
+   "Navštíviť web" musí zostať nad ním, inak by naň nešlo kliknúť */
+.stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.aboveStretch {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 767px) {
   .project {
     grid-template-columns: 1fr;
     gap: var(--s-20);
+  }
+
+  .cover {
+    aspect-ratio: 3 / 2;
+  }
+
+  .summary {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 }
