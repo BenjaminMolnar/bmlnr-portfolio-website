@@ -293,7 +293,7 @@
     "emailLabel": "Napíš mi priamo",
     "form": {
       "name": "Meno",
-      "namePlaceholder": "Bill Gates",
+      "namePlaceholder": "Vaše Meno a Priezvisko",
       "email": "E-mail",
       "emailPlaceholder": "vasemail@gmail.com",
       "message": "Správa",

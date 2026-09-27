@@ -293,9 +293,9 @@
     "emailLabel": "Email me directly",
     "form": {
       "name": "Name",
-      "namePlaceholder": "Bill Gates",
+      "namePlaceholder": "Your First and Last Name",
       "email": "Email",
-      "emailPlaceholder": "exampleemail@gmail.com",
+      "emailPlaceholder": "youremail@gmail.com",
       "message": "Message",
       "messagePlaceholder": "Write me your idea, thought, or offer…",
       "required": "* —> required field",
