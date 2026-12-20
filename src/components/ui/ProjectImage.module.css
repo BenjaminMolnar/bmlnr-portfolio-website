@@ -1,0 +1,6 @@
+.placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-md);
+  background: var(--bg-raised);
+}

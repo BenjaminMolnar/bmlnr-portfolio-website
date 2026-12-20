@@ -6,7 +6,13 @@ export type Project = {
   status: ProjectStatus;
   featured: boolean;
   tech: string[];
-  links: { live?: string; github?: string };
+  links: {
+    live?: string;
+    github?: string;
+    upstream?: string;
+    pullRequest?: string;
+    issue?: string;
+  };
   cover: string;
   gallery: { src: string; captionKey: string }[];
 };
@@ -24,6 +30,28 @@ export const projects: Project[] = [
     },
     cover: '/images/projects/gemer-grand-slam/cover.png',
     gallery: [{ src: '/images/projects/gemer-grand-slam/cover.png', captionKey: 'cover' }],
+  },
+  {
+    slug: 'kestra-contribution',
+    year: '2026',
+    status: 'completed',
+    featured: true,
+    tech: ['Java', 'TypeScript', 'Vue', 'JUnit 5', 'JMH'],
+    links: {
+      github: 'https://github.com/BenjaminMolnar/kestra',
+      upstream: 'https://github.com/kestra-io/kestra',
+      pullRequest: 'https://github.com/kestra-io/kestra/pull/20844',
+      issue: 'https://github.com/kestra-io/kestra/issues/20117',
+    },
+    cover: '/images/projects/kestra-open-source/cover.png',
+    gallery: [
+      { src: '/images/projects/kestra-open-source/gantt_playground_before.png', captionKey: 'ganttBefore' },
+      { src: '/images/projects/kestra-open-source/gantt_playground_after_fix.png', captionKey: 'ganttAfter' },
+      { src: '/images/projects/kestra-open-source/coverage_pred.png', captionKey: 'coverageBefore' },
+      { src: '/images/projects/kestra-open-source/coverage_po.png', captionKey: 'coverageAfter' },
+      { src: '/images/projects/kestra-open-source/profilacia_pred.png', captionKey: 'profileBefore' },
+      { src: '/images/projects/kestra-open-source/profilacia_po.png', captionKey: 'profileAfter' },
+    ],
   },
   {
     slug: 'j-elkor',

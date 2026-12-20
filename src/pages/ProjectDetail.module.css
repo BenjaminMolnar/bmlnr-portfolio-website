@@ -60,6 +60,7 @@
 .actions {
   display: flex;
   flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--s-12);
   margin-bottom: var(--s-40);
 }
@@ -69,12 +70,6 @@
     flex-direction: row;
     gap: var(--s-16);
   }
-}
-
-.cover {
-  width: 100%;
-  border-radius: var(--r-md);
-  margin-bottom: var(--s-64);
 }
 
 .section {
@@ -140,7 +135,14 @@
   margin-top: var(--s-24);
 }
 
-.galleryItem img {
+.galleryButton {
+  display: block;
+  width: 100%;
+  border-radius: var(--r-md);
+  cursor: zoom-in;
+}
+
+.galleryImage {
   width: 100%;
   border-radius: var(--r-md);
   margin-bottom: var(--s-8);

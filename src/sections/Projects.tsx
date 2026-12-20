@@ -5,6 +5,7 @@ import { Container } from '../components/layout/Container';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { Card } from '../components/ui/Card';
 import { Tag } from '../components/ui/Tag';
+import { ProjectImage } from '../components/ui/ProjectImage';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { projects } from '../data/projects';
 import styles from './Projects.module.css';
@@ -24,7 +25,7 @@ export function Projects() {
           {projects.map((project, index) => (
             <Card key={project.slug}>
               <article className={styles.project}>
-                <img src={project.cover} alt="" className={styles.cover} />
+                <ProjectImage src={project.cover} className={styles.cover} />
 
                 <div className={styles.body}>
                   <p className={`${styles.meta} t-mono-s`}>

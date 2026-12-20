@@ -141,6 +141,88 @@
         "cover": "Public results and standings"
       }
     },
+    "kestra-contribution": {
+      "title": "Kestra — open-source contribution",
+      "summary": "A semester inside a 720,000-line open-source project: fixing a reported bug across backend and frontend, testing an untested package, and speeding up a hot method 4.3×.",
+      "role": "Contributor",
+      "timeline": "Oct — Nov 2026",
+      "team": "Solo",
+      "lead": "Kestra is an open-source platform for orchestrating workflows — 13,768 commits and roughly 720,000 lines of Java, TypeScript and Vue. For one semester I worked inside it: picked up a reported bug, fixed it, tested it, measured it.",
+      "atAGlance": [
+        {
+          "label": "Project",
+          "value": "Kestra — open-source workflow orchestration"
+        },
+        {
+          "label": "Scale",
+          "value": "~720 000 lines · 13 768 commits"
+        },
+        {
+          "label": "Backend",
+          "value": "Java 25 · JUnit 5 · Mockito"
+        },
+        {
+          "label": "Frontend",
+          "value": "Vue · TypeScript · Vitest"
+        },
+        {
+          "label": "Profiling",
+          "value": "JMH · Java Flight Recorder"
+        },
+        {
+          "label": "Coverage",
+          "value": "JaCoCo"
+        }
+      ],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "The bug",
+            "body": [
+              "Issue #20117. Kestra's Playground lets you stop a workflow on a breakpoint and continue task by task — but after a breakpoint, a task reported the waiting time as its own run time. A task that ran for 90 milliseconds showed up as 25 seconds.",
+              "The start of a task was taken from the first entry in its state history, which after a breakpoint is the moment of stopping, not of continuing. The history could not simply be cleared — the executor reads it to know a task has already been released. So the fix skips the leading entries and takes the last CREATED instead, in the backend and, with the same rule, in the UI that computes duration independently. Six files, eight new tests, 25.98 s → 0.09 s."
+            ]
+          },
+          {
+            "heading": "Tests",
+            "body": [
+              "Besides the eight tests that came with the fix, I picked a package unrelated to my issue and covered it properly — the one that decides whether a trigger's conditions were met inside a time window. It sat at 5% line coverage.",
+              "Six tests, sixteen cases, using all three kinds of test double: a stub for an interface that only needs to return fixed values, a mock for a method whose only output is a log call, and a fake in-memory store that really saves and loads instead of hitting a database. Coverage went from 5% to 74%. To check the tests actually tested something, I broke two assertions on purpose — both failed, which is the only evidence a green suite means anything."
+            ]
+          },
+          {
+            "heading": "Profiling",
+            "body": [
+              "Time profiling with JMH and Java Flight Recorder, aimed at a method called every time a task changes state. The profile was blunt: around 80% of the time went into comparing elements, because the method walked the task list twice and compared whole objects instead of ids.",
+              "The rewrite finds the task in one pass and replaces it in place — 4.3× faster at 10, 100 and 1000 tasks, with the behaviour unchanged. What it did not change is the complexity: the list is still copied and searched linearly, so the whole execution stays O(n²). I made the constant smaller, not the curve flatter."
+            ]
+          },
+          {
+            "heading": "DevOps",
+            "body": [
+              "The last part was reading the repository the way an operations engineer would: how does a commit become something a user can install? Fifteen tools, mapped to the phase each one serves — a pull request workflow that runs only the tests the change affects, publishing to Maven Central, Docker and Helm driven by a version tag, Dependabot opening update PRs every morning, CodeQL and a security scan, Spotless and codespell keeping formatting out of review, and OpenTelemetry tracing the CI runs themselves.",
+              "My favourite detail: the check that the enterprise edition still compiles runs as a Kestra flow triggered by webhook. The project uses its own product as part of its own CI."
+            ]
+          },
+          {
+            "heading": "What I learned",
+            "body": [
+              "The hardest part was never the code. It was understanding what the problem actually was, and then finding it inside 720,000 lines written by people who never had to explain anything to me. In a project this size nothing stands alone: the state history I wanted to clean up turned out to be the exact thing the executor relies on. Deleting it would have fixed the display and broken the execution. The useful skill was working out what I was allowed to touch.",
+              "The other lesson came from how it ended. The pull request was finished, tested and reviewed, and the maintainers closed it anyway — they decided duration should keep reporting total runtime. They called it clean work and put the change of direction on their side. It still is not merged. In open source the owners decide the direction, and a technically correct patch can be the wrong patch for where the project is going."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "ganttBefore": "Gantt chart before the fix",
+        "ganttAfter": "Gantt chart after the fix",
+        "coverageBefore": "Coverage before",
+        "coverageAfter": "Coverage after",
+        "profileBefore": "Hot methods before the rewrite",
+        "profileAfter": "Hot methods after the rewrite",
+        "pipeline": "Kestra's CI/CD pipeline"
+      }
+    },
     "j-elkor": {
       "title": "J-Elkor",
       "summary": "A one-page site for a family electrical contracting company with thirty years behind it. Six services, a photo gallery of finished work, and two ways to get in touch — a call button and a form that goes straight to the owner's inbox.",
@@ -273,6 +355,13 @@
       }
     }
   },
+  "project": {
+    "links": {
+      "upstream": "Upstream repo",
+      "pullRequest": "Pull request",
+      "issue": "Issue"
+    }
+  },
   "projectDetail": {
     "back": "Back",
     "role": "Role",
@@ -283,7 +372,13 @@
     "viewGithub": "View on GitHub",
     "atAGlanceEyebrow": "At a glance",
     "galleryEyebrow": "Gallery",
-    "nextProject": "Next project"
+    "nextProject": "Next project",
+    "lightbox": {
+      "open": "Open image",
+      "close": "Close",
+      "previous": "Previous image",
+      "next": "Next image"
+    }
   },
   "contact": {
     "eyebrow": "03 — Contact",

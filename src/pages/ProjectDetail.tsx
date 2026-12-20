@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams, Navigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Navbar } from '../components/layout/Navbar';
@@ -7,17 +7,30 @@ import { Container } from '../components/layout/Container';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { Tag } from '../components/ui/Tag';
 import { Button } from '../components/ui/Button';
-import { projects } from '../data/projects';
+import { ProjectImage } from '../components/ui/ProjectImage';
+import { Lightbox } from '../components/ui/Lightbox';
+import { projects, type Project } from '../data/projects';
 import styles from './ProjectDetail.module.css';
 
 type AtAGlanceRow = { label: string; value: string };
 type CaseStudySubsection = { heading: string; body: string[] };
 type CaseStudyBlock = { heading: string; body?: string[]; subsections?: CaseStudySubsection[] };
 
+// Order and label of the link buttons; a button renders only if its field is filled.
+const LINK_BUTTONS: { key: keyof Project['links']; labelKey: string }[] = [
+  { key: 'live', labelKey: 'projectDetail.visitLive' },
+  { key: 'github', labelKey: 'projectDetail.viewGithub' },
+  { key: 'upstream', labelKey: 'project.links.upstream' },
+  { key: 'pullRequest', labelKey: 'project.links.pullRequest' },
+  { key: 'issue', labelKey: 'project.links.issue' },
+];
+
 export function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const { t } = useTranslation();
   const project = projects.find((p) => p.slug === slug);
+  // index fotky otvorenej na celú obrazovku, null = zatvorené
+  const [openImage, setOpenImage] = useState<number | null>(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -43,6 +56,16 @@ export function ProjectDetail() {
     { label: t('projectDetail.team'), value: t(`projects.${project.slug}.team`) },
     { label: t('projectDetail.status'), value: t(`projects.status.${project.status}`) },
   ];
+
+  const linkButtons = LINK_BUTTONS.flatMap(({ key, labelKey }) => {
+    const href = project.links[key];
+    return href ? [{ key, href, label: t(labelKey) }] : [];
+  });
+
+  const galleryImages = project.gallery.map((image) => ({
+    src: image.src,
+    caption: t(`projects.${project.slug}.gallery.${image.captionKey}`),
+  }));
 
   const currentIndex = projects.findIndex((p) => p.slug === project.slug);
   const nextProject = projects[(currentIndex + 1) % projects.length];
@@ -82,20 +105,19 @@ export function ProjectDetail() {
               ))}
             </div>
 
-            {(project.links.live || project.links.github) && (
+            {linkButtons.length > 0 && (
               <div className={styles.actions}>
-                {project.links.live && (
-                  <Button href={project.links.live}>{t('projectDetail.visitLive')}</Button>
-                )}
-                {project.links.github && (
-                  <Button variant="secondary" href={project.links.github}>
-                    {t('projectDetail.viewGithub')}
+                {linkButtons.map((link) => (
+                  <Button
+                    key={link.key}
+                    variant={link.key === 'live' ? 'primary' : 'secondary'}
+                    href={link.href}
+                  >
+                    {link.label}
                   </Button>
-                )}
+                ))}
               </div>
             )}
-
-            <img src={project.cover} alt="" className={styles.cover} />
 
             {atAGlance.length > 0 && (
               <section className={styles.section}>
@@ -142,15 +164,26 @@ export function ProjectDetail() {
               <section className={styles.section}>
                 <Eyebrow>{t('projectDetail.galleryEyebrow')}</Eyebrow>
                 <div className={styles.gallery}>
-                  {project.gallery.map((image) => (
+                  {galleryImages.map((image, index) => (
                     <figure key={image.src} className={styles.galleryItem}>
-                      <img src={image.src} alt="" />
-                      <figcaption className="t-body-s">
-                        {t(`projects.${project.slug}.gallery.${image.captionKey}`)}
-                      </figcaption>
+                      <button
+                        type="button"
+                        className={styles.galleryButton}
+                        aria-label={`${t('projectDetail.lightbox.open')}: ${image.caption}`}
+                        onClick={() => setOpenImage(index)}
+                      >
+                        <ProjectImage src={image.src} className={styles.galleryImage} />
+                      </button>
+                      <figcaption className="t-body-s">{image.caption}</figcaption>
                     </figure>
                   ))}
                 </div>
+                <Lightbox
+                  images={galleryImages}
+                  index={openImage}
+                  onIndexChange={setOpenImage}
+                  onClose={() => setOpenImage(null)}
+                />
               </section>
             )}
 

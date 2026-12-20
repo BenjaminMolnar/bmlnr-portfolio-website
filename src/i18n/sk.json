@@ -141,6 +141,88 @@
         "cover": "Verejné výsledky a rebríček"
       }
     },
+    "kestra-contribution": {
+      "title": "Kestra — príspevok do open source",
+      "summary": "Semester vo vnútri open-source projektu so 720 000 riadkami kódu: oprava nahlásenej chyby v backende aj vo frontende, testy pre netestovaný balík a zrýchlenie často volanej metódy 4,3-krát.",
+      "role": "Prispievateľ",
+      "timeline": "okt — nov 2026",
+      "team": "Samostatne",
+      "lead": "Kestra je open-source platforma na orchestráciu workflowov — 13 768 commitov a zhruba 720 000 riadkov Javy, TypeScriptu a Vue. Jeden semester som pracoval priamo v nej: zobrať nahlásenú chybu, opraviť ju, otestovať a odmerať.",
+      "atAGlance": [
+        {
+          "label": "Project",
+          "value": "Kestra — open-source workflow orchestration"
+        },
+        {
+          "label": "Scale",
+          "value": "~720 000 lines · 13 768 commits"
+        },
+        {
+          "label": "Backend",
+          "value": "Java 25 · JUnit 5 · Mockito"
+        },
+        {
+          "label": "Frontend",
+          "value": "Vue · TypeScript · Vitest"
+        },
+        {
+          "label": "Profiling",
+          "value": "JMH · Java Flight Recorder"
+        },
+        {
+          "label": "Coverage",
+          "value": "JaCoCo"
+        }
+      ],
+      "caseStudy": {
+        "blocks": [
+          {
+            "heading": "The bug",
+            "body": [
+              "Issue #20117. Playground v Kestre umožňuje zastaviť workflow na breakpointe a pokračovať úloha po úlohe — lenže po breakpointe úloha hlásila ako svoj čas behu aj čas čakania. Úloha, ktorá bežala 90 milisekúnd, sa zobrazila ako 25 sekúnd.",
+              "Začiatok úlohy sa bral z prvého záznamu v histórii stavov, ktorým je po breakpointe moment zastavenia, nie pokračovania. Históriu pritom nešlo len tak vymazať — executor z nej číta, že úloha už bola pustená ďalej. Oprava preto preskočí úvodné záznamy a vezme posledný CREATED, a to v backende aj v UI, ktoré si trvanie počíta nezávisle. Šesť súborov, osem nových testov, 25,98 s → 0,09 s."
+            ]
+          },
+          {
+            "heading": "Tests",
+            "body": [
+              "Okrem ôsmich testov k samotnej oprave som si vybral balík, ktorý s mojou issue nesúvisí, a poriadne ho pokryl — ten, ktorý rozhoduje, či boli podmienky triggera splnené v rámci časového okna. Stál na 5 % pokrytia riadkov.",
+              "Šesť testov, šestnásť prípadov a všetky tri druhy test double: stub pre rozhranie, ktoré má len vrátiť pevné hodnoty, mock pre metódu, ktorej jediným výstupom je zápis do logu, a fake — in-memory úložisko, ktoré naozaj ukladá a načítava namiesto databázy. Pokrytie stúplo z 5 % na 74 %. Aby som overil, že testy naozaj niečo kontrolujú, zámerne som pokazil dva asserty — oba zlyhali, čo je jediný dôkaz, že zelená sada niečo znamená."
+            ]
+          },
+          {
+            "heading": "Profiling",
+            "body": [
+              "Časová profilácia cez JMH a Java Flight Recorder, zameraná na metódu, ktorá sa volá pri každej zmene stavu úlohy. Profil bol jednoznačný: približne 80 % času padlo na porovnávanie prvkov, pretože metóda prechádzala zoznam úloh dvakrát a porovnávala celé objekty namiesto id.",
+              "Prepis nájde úlohu jedným prechodom a nahradí ju na mieste — 4,3-krát rýchlejšie pri 10, 100 aj 1000 úlohách, so zachovaným správaním. Čo sa nezmenilo, je zložitosť: zoznam sa stále kopíruje a prehľadáva lineárne, takže celá execution ostáva O(n²). Zmenšil som konštantu, nie krivku."
+            ]
+          },
+          {
+            "heading": "DevOps",
+            "body": [
+              "Posledná časť bola o čítaní repozitára očami človeka z prevádzky: ako sa z commitu stane niečo, čo si používateľ nainštaluje? Pätnásť nástrojov, priradených k fázam, ktorým slúžia — workflow nad pull requestom, ktorý spustí len testy dotknuté zmenou, publikovanie do Maven Central, Dockeru a Helmu riadené tagom verzie, Dependabot otvárajúci aktualizačné PR každé ráno, CodeQL a bezpečnostný sken, Spotless a codespell držiace formátovanie mimo review, a OpenTelemetry, ktoré trasuje samotné behy CI.",
+              "Najviac ma potešil jeden detail: kontrola, či sa enterprise verzia stále kompiluje, beží ako flow priamo v Kestre a spúšťa sa webhookom. Projekt používa vlastný produkt ako súčasť vlastného CI."
+            ]
+          },
+          {
+            "heading": "What I learned",
+            "body": [
+              "Najťažší nebol kód. Najťažšie bolo pochopiť, v čom problém vlastne spočíva, a potom ho nájsť v 720 000 riadkoch, ktoré napísali ľudia bez toho, aby mi čokoľvek museli vysvetľovať. V projekte tejto veľkosti nič nestojí samo: história stavov, ktorú som chcel upratať, sa ukázala byť presne tým, o čo sa executor opiera. Vymazať ju by znamenalo opraviť zobrazenie a rozbiť vykonávanie. Užitočnou zručnosťou bolo zistiť, čoho sa smiem dotknúť.",
+              "Druhú lekciu dal spôsob, akým sa to skončilo. Pull request bol hotový, otestovaný a zrevidovaný, a maintaineri ho aj tak zatvorili — rozhodli sa, že trvanie má naďalej ukazovať celkový čas behu. Označili to za čistú prácu a zmenu smeru pripísali svojej strane. Zlúčené to aj tak nie je. V open source o smerovaní rozhodujú vlastníci projektu a technicky správna oprava môže byť nesprávnou opravou vzhľadom na to, kam projekt smeruje."
+            ]
+          }
+        ]
+      },
+      "gallery": {
+        "ganttBefore": "Gantt graf pred opravou",
+        "ganttAfter": "Gantt graf po oprave",
+        "coverageBefore": "Pokrytie pred",
+        "coverageAfter": "Pokrytie po",
+        "profileBefore": "Horúce metódy pred prepisom",
+        "profileAfter": "Horúce metódy po prepise",
+        "pipeline": "CI/CD pipeline projektu Kestra"
+      }
+    },
     "j-elkor": {
       "title": "J-Elkor",
       "summary": "Jednostránkový web pre rodinnú elektrikársku firmu s tridsaťročnou históriou. Šesť služieb, galéria realizácií a dve cesty ku kontaktu — tlačidlo na zavolanie a formulár, ktorý chodí priamo majiteľovi do schránky.",
@@ -273,6 +355,13 @@
       }
     }
   },
+  "project": {
+    "links": {
+      "upstream": "Pôvodný repozitár",
+      "pullRequest": "Pull request",
+      "issue": "Issue"
+    }
+  },
   "projectDetail": {
     "back": "Späť",
     "role": "Rola",
@@ -283,7 +372,13 @@
     "viewGithub": "Zobraziť na GitHube",
     "atAGlanceEyebrow": "Na prvý pohľad",
     "galleryEyebrow": "Galéria",
-    "nextProject": "Nasledujúci projekt"
+    "nextProject": "Nasledujúci projekt",
+    "lightbox": {
+      "open": "Zväčšiť obrázok",
+      "close": "Zavrieť",
+      "previous": "Predchádzajúci obrázok",
+      "next": "Ďalší obrázok"
+    }
   },
   "contact": {
     "eyebrow": "03 — Kontakt",
