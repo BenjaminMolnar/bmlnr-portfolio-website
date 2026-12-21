@@ -9,6 +9,7 @@ import { Tag } from '../components/ui/Tag';
 import { Button } from '../components/ui/Button';
 import { ProjectImage } from '../components/ui/ProjectImage';
 import { Lightbox } from '../components/ui/Lightbox';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 import { projects, type Project } from '../data/projects';
 import styles from './ProjectDetail.module.css';
 
@@ -31,6 +32,8 @@ export function ProjectDetail() {
   const project = projects.find((p) => p.slug === slug);
   // index fotky otvorenej na celú obrazovku, null = zatvorené
   const [openImage, setOpenImage] = useState<number | null>(null);
+  // Kto má v systéme vypnuté animácie, tomu sa video nespustí samo; spustí si ho tlačidlom.
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -117,6 +120,23 @@ export function ProjectDetail() {
                   </Button>
                 ))}
               </div>
+            )}
+
+            {project.video && (
+              <video
+                // key: pri prepnutí na iný projekt sa prehrávač vytvorí nanovo
+                key={project.video.src}
+                className={styles.video}
+                src={project.video.src}
+                poster={project.video.poster}
+                aria-label={t('projectDetail.video')}
+                muted
+                loop
+                playsInline
+                autoPlay={!reduceMotion}
+                controls
+                preload="metadata"
+              />
             )}
 
             {atAGlance.length > 0 && (

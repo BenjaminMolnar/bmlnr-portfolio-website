@@ -15,6 +15,8 @@ export type Project = {
   };
   cover: string;
   gallery: { src: string; captionKey: string }[];
+  // Krátke video bez zvuku na začiatku detailu; poster je náhľad, kým sa video načíta.
+  video?: { src: string; poster?: string };
 };
 
 export const projects: Project[] = [
@@ -56,7 +58,7 @@ export const projects: Project[] = [
   {
     slug: 'j-elkor',
     year: '2026',
-    status: 'pre-launch',
+    status: 'completed',
     featured: true,
     tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS'],
     links: {
@@ -64,7 +66,17 @@ export const projects: Project[] = [
       github: 'https://github.com/BenjaminMolnar/j-elkor-web',
     },
     cover: '/images/projects/j-elkor/cover.png',
-    gallery: [{ src: '/images/projects/j-elkor/cover.png', captionKey: 'cover' }],
+    gallery: [
+      { src: '/images/projects/j-elkor/titulna_stranka_home.png', captionKey: 'home' },
+      { src: '/images/projects/j-elkor/home_stranka_ponuky.png', captionKey: 'services' },
+      { src: '/images/projects/j-elkor/podstranka_ponuky_elektroinstalacia.png', captionKey: 'servicePage' },
+      { src: '/images/projects/j-elkor/kontakt_formular_plus_telefonne_cisla.png', captionKey: 'contact' },
+      { src: '/images/projects/j-elkor/cast_galerie_a_footer_a_otvoreny_zoznam_ponuky_v_menu.png', captionKey: 'galleryFooter' },
+    ],
+    video: {
+      src: '/images/projects/j-elkor/ukazka-webu.mp4',
+      poster: '/images/projects/j-elkor/ukazka-webu-poster.jpg',
+    },
   },
   {
     slug: 'parkinsons-voice-biomarkers',

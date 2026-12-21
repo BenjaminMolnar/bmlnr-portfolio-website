@@ -145,9 +145,9 @@
       "title": "Kestra — open-source contribution",
       "summary": "A semester inside a 720,000-line open-source project: fixing a reported bug across backend and frontend, testing an untested package, and speeding up a hot method 4.3×.",
       "role": "Contributor",
-      "timeline": "Oct — Nov 2026",
+      "timeline": "Oct — Dec 2026",
       "team": "Solo",
-      "lead": "Kestra is an open-source platform for orchestrating workflows — 13,768 commits and roughly 720,000 lines of Java, TypeScript and Vue. For one semester I worked inside it: picked up a reported bug, fixed it, tested it, measured it.",
+      "lead": "Kestra is an open-source platform for orchestrating workflows. It has 13,768 commits and roughly 720,000 lines of Java, TypeScript and Vue. For one semester I worked inside it: I picked up a reported bug, fixed it, tested it and measured it.",
       "atAGlance": [
         {
           "label": "Project",
@@ -177,38 +177,37 @@
       "caseStudy": {
         "blocks": [
           {
-            "heading": "The bug",
+            "heading": "The problem",
             "body": [
-              "Issue #20117. Kestra's Playground lets you stop a workflow on a breakpoint and continue task by task — but after a breakpoint, a task reported the waiting time as its own run time. A task that ran for 90 milliseconds showed up as 25 seconds.",
-              "The start of a task was taken from the first entry in its state history, which after a breakpoint is the moment of stopping, not of continuing. The history could not simply be cleared — the executor reads it to know a task has already been released. So the fix skips the leading entries and takes the last CREATED instead, in the backend and, with the same rule, in the UI that computes duration independently. Six files, eight new tests, 25.98 s → 0.09 s."
+              "The task was to fix the bug reported in issue #20117. Kestra has a tool called Playground, where you can stop a workflow on a breakpoint and then run it step by step, one task at a time. The problem was that after a breakpoint, a task counted the time the workflow spent waiting on the breakpoint as part of its own run time. A task that actually ran for 90 milliseconds was shown as if it had run for 25 seconds.",
+              "Kestra stores a state history for every task and took the task's start from the first entry in it. After a breakpoint, however, the first entry is the moment the workflow stopped, not the moment it continued. I could not simply clear the history, because the executor (the part of Kestra that runs tasks) reads it to know that a task has already been released. So the fix skips the older entries and takes the last CREATED entry as the start of the task. I made the same change in the backend and in the user interface, which computes the duration on its own. The change touched six files and I added eight new tests to it. A task that used to show 25.98 seconds now shows its real 0.09 seconds."
             ]
           },
           {
             "heading": "Tests",
             "body": [
-              "Besides the eight tests that came with the fix, I picked a package unrelated to my issue and covered it properly — the one that decides whether a trigger's conditions were met inside a time window. It sat at 5% line coverage.",
-              "Six tests, sixteen cases, using all three kinds of test double: a stub for an interface that only needs to return fixed values, a mock for a method whose only output is a log call, and a fake in-memory store that really saves and loads instead of hitting a database. Coverage went from 5% to 74%. To check the tests actually tested something, I broke two assertions on purpose — both failed, which is the only evidence a green suite means anything."
+              "Besides the eight tests that belonged to the fix, I also tested one package unrelated to my issue. This package decides whether a trigger's conditions were met within a given time window. At the start, only 5% of its lines were covered by tests.",
+              "I wrote six tests with sixteen cases and used all three kinds of test double in them: a stub for an interface that only needs to return fixed values, a mock for a method whose only output is a log call, and a fake, an in-memory store that really saves and loads data instead of a database. Coverage went from 5% to 74%. To check that the tests really verify something, I broke two assertions on purpose. Both tests then failed, so passing tests actually mean something."
             ]
           },
           {
             "heading": "Profiling",
             "body": [
-              "Time profiling with JMH and Java Flight Recorder, aimed at a method called every time a task changes state. The profile was blunt: around 80% of the time went into comparing elements, because the method walked the task list twice and compared whole objects instead of ids.",
-              "The rewrite finds the task in one pass and replaces it in place — 4.3× faster at 10, 100 and 1000 tasks, with the behaviour unchanged. What it did not change is the complexity: the list is still copied and searched linearly, so the whole execution stays O(n²). I made the constant smaller, not the curve flatter."
+              "Using JMH and Java Flight Recorder, I measured the time of a method that is called every time a task changes state. The result was clear: around 80% of the time went into comparing elements, because the method walked the task list twice and compared whole objects instead of their ids.",
+              "The rewritten method finds the task in one pass and replaces it directly in the list. It is 4.3× faster at 10, 100 and 1000 tasks and behaves the same as before. The complexity did not change, though: the list is still copied and searched from the start, so the whole execution stays O(n²). The method is faster, but it still slows down at the same rate as the number of tasks grows."
             ]
           },
           {
             "heading": "DevOps",
             "body": [
-              "The last part was reading the repository the way an operations engineer would: how does a commit become something a user can install? Fifteen tools, mapped to the phase each one serves — a pull request workflow that runs only the tests the change affects, publishing to Maven Central, Docker and Helm driven by a version tag, Dependabot opening update PRs every morning, CodeQL and a security scan, Spotless and codespell keeping formatting out of review, and OpenTelemetry tracing the CI runs themselves.",
-              "My favourite detail: the check that the enterprise edition still compiles runs as a Kestra flow triggered by webhook. The project uses its own product as part of its own CI."
+              "The goal of this part was to find out which DevOps tools the Kestra project uses and what each of them is for."
             ]
           },
           {
             "heading": "What I learned",
             "body": [
-              "The hardest part was never the code. It was understanding what the problem actually was, and then finding it inside 720,000 lines written by people who never had to explain anything to me. In a project this size nothing stands alone: the state history I wanted to clean up turned out to be the exact thing the executor relies on. Deleting it would have fixed the display and broken the execution. The useful skill was working out what I was allowed to touch.",
-              "The other lesson came from how it ended. The pull request was finished, tested and reviewed, and the maintainers closed it anyway — they decided duration should keep reporting total runtime. They called it clean work and put the change of direction on their side. It still is not merged. In open source the owners decide the direction, and a technically correct patch can be the wrong patch for where the project is going."
+              "The hardest part was not writing code but understanding where exactly the problem comes from and how it can be solved. Kestra is a huge project with roughly 720,000 lines of code, so this is what took the most time. I also used AI to help, because without it I would have struggled to see what connects to what in a codebase this large.",
+              "In the end, my fix was not merged into the project. The maintainers decided that a task's duration should keep showing the total time, including the wait on the breakpoint."
             ]
           }
         ]
@@ -265,7 +264,11 @@
         ]
       },
       "gallery": {
-        "cover": "Homepage hero with call-to-action"
+        "home": "Homepage with contact buttons",
+        "services": "Overview of services on the homepage",
+        "servicePage": "Electrical installation service page",
+        "contact": "Contact dialog with phone numbers and form",
+        "galleryFooter": "Gallery, footer and the open services menu"
       }
     },
     "parkinsons-voice-biomarkers": {
@@ -372,6 +375,7 @@
     "viewGithub": "View on GitHub",
     "atAGlanceEyebrow": "At a glance",
     "galleryEyebrow": "Gallery",
+    "video": "Project video preview",
     "nextProject": "Next project",
     "lightbox": {
       "open": "Open image",

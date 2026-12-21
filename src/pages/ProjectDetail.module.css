@@ -76,6 +76,17 @@
   margin-bottom: var(--s-64);
 }
 
+.video {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 0 auto var(--s-64);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-raised);
+}
+
 .glance {
   display: flex;
   flex-direction: column;

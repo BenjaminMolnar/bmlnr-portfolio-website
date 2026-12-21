@@ -11,8 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
-docs/ucebnica.md
-docs/mobile_version.md
+docs/
 
 # Env
 .env
