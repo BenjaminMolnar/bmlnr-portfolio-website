@@ -15,7 +15,7 @@ posiela správy cez Web3Forms.
 - **CSS Modules** + CSS premenné (dizajnové tokeny), bez CSS frameworku
 - **Web3Forms** — odosielanie kontaktného formulára
 - **oxlint** — linter
-- **Cloudflare Pages** — hosting
+- **Cloudflare Workers** (statické súbory) — hosting
 - **Docker + nginx** — voliteľné spustenie v kontajneri
 
 ## Spustenie
@@ -47,7 +47,12 @@ docker compose up --build   # http://localhost:8080
 
 ## Nasadenie
 
-Cloudflare Pages zostaví a nasadí stránku pri každom pushi do `main`
-(build príkaz `npm run build`, výstup `dist`). Premenná `VITE_WEB3FORMS_KEY`
-sa nastavuje v administrácii Cloudflare Pages. Súbor `public/_redirects`
-zabezpečuje, aby fungovali priame odkazy na podstránky projektov.
+Stránka beží na Cloudflare Workers ako statické súbory. Cloudflare ju
+zostaví a nasadí pri každom pushi do `main` (build `npm run build`, nasadenie
+`npx wrangler deploy`). Nastavenie je v `wrangler.jsonc`: priečinok `dist`
+a `not_found_handling: "single-page-application"`, vďaka ktorému fungujú
+priame odkazy na podstránky projektov.
+
+Premennú `VITE_WEB3FORMS_KEY` treba v Cloudflare zadať ako **build** premennú
+(Settings → Build → Variables and secrets), lebo Vite ju vkladá do kódu pri
+builde.
