@@ -92,7 +92,7 @@ export const projects: Project[] = [
     status: 'completed',
     featured: true,
     tech: ['Python', 'scikit-learn', 'librosa', 'SHAP', 'XGBoost'],
-    links: { github: 'https://github.com/BenjaminMolnar/parkinsons-detection-ml' },
+    links: {},
     cover: '/images/projects/parkinsons-voice-biomarkers/cover.png',
     gallery: [{ src: '/images/projects/parkinsons-voice-biomarkers/cover.png', captionKey: 'cover' }],
   },
