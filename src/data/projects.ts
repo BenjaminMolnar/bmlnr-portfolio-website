@@ -31,7 +31,15 @@ export const projects: Project[] = [
       github: 'https://github.com/BenjaminMolnar/gemer-grand-slam',
     },
     cover: '/images/projects/gemer-grand-slam/cover.png',
-    gallery: [{ src: '/images/projects/gemer-grand-slam/cover.png', captionKey: 'cover' }],
+    gallery: [
+      { src: '/images/projects/gemer-grand-slam/titulna_home_stranka.png', captionKey: 'homeHero' },
+      { src: '/images/projects/gemer-grand-slam/cast_hlavnej_stranky_mini_rebricek.png', captionKey: 'homeRanking' },
+      { src: '/images/projects/gemer-grand-slam/cast_hlavnej_stranky_mini_galeria_odkaz_na_onas.png', captionKey: 'homeGallery' },
+      { src: '/images/projects/gemer-grand-slam/zoznam_turnajov.png', captionKey: 'tournaments' },
+      { src: '/images/projects/gemer-grand-slam/ukazkovy_rebricek_iba_s_vymyslenymi_bodmi.png', captionKey: 'ranking' },
+      { src: '/images/projects/gemer-grand-slam/galeria_ukazka.png', captionKey: 'gallery' },
+      { src: '/images/projects/gemer-grand-slam/o_nas_podstranka_s_info.png', captionKey: 'about' },
+    ],
   },
   {
     slug: 'kestra-contribution',

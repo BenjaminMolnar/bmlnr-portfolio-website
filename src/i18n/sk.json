@@ -138,7 +138,13 @@
         ]
       },
       "gallery": {
-        "cover": "Verejné výsledky a rebríček"
+        "homeHero": "Úvodná stránka (ukážka, nie vždy reálne dáta)",
+        "homeRanking": "Úvodná stránka: pozvánka na turnaj a skrátený rebríček (ukážka, nie vždy reálne dáta)",
+        "homeGallery": "Úvodná stránka: výber fotiek a odkaz na stránku O nás (ukážka, nie vždy reálne dáta)",
+        "tournaments": "Zoznam turnajov podľa sezóny (ukážka, nie vždy reálne dáta)",
+        "ranking": "Rebríček hráčov podľa sezóny (ukážka, nie vždy reálne dáta)",
+        "gallery": "Galéria fotiek z turnajov (ukážka, nie vždy reálne dáta)",
+        "about": "Stránka O nás s otázkami a odpoveďami (ukážka, nie vždy reálne dáta)"
       }
     },
     "kestra-contribution": {

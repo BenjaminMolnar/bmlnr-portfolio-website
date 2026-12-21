@@ -138,7 +138,13 @@
         ]
       },
       "gallery": {
-        "cover": "Public results and standings"
+        "homeHero": "Homepage (sample, data not always real)",
+        "homeRanking": "Homepage: tournament invite and short ranking (sample, data not always real)",
+        "homeGallery": "Homepage: photo selection and link to the About page (sample, data not always real)",
+        "tournaments": "Tournament list by season (sample, data not always real)",
+        "ranking": "Player ranking by season (sample, data not always real)",
+        "gallery": "Tournament photo gallery (sample, data not always real)",
+        "about": "About page with questions and answers (sample, data not always real)"
       }
     },
     "kestra-contribution": {
