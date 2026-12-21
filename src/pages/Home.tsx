@@ -7,10 +7,16 @@ import { Hero } from '../sections/Hero';
 import { About } from '../sections/About';
 import { Projects } from '../sections/Projects';
 import { Contact } from '../sections/Contact';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function Home() {
   const { t } = useTranslation();
   const location = useLocation();
+
+  useDocumentMeta({
+    title: t('meta.homeTitle'),
+    description: t('meta.homeDescription'),
+  });
 
   useEffect(() => {
     if (!location.hash) return;

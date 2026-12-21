@@ -1,4 +1,11 @@
 {
+  "meta": {
+    "homeTitle": "Benjamin Molnár — Portfolio",
+    "homeDescription": "Študent informatiky na TUKE. Full-stack vývoj v Reacte a Jave, strojové učenie. Portfólio projektov.",
+    "notFoundTitle": "Stránka sa nenašla — Benjamin Molnár",
+    "projectTitle": "{{title}} — Benjamin Molnár",
+    "siteName": "Benjamin Molnár"
+  },
   "nav": {
     "home": "Domov",
     "about": "O mne",

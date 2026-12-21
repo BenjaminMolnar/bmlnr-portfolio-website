@@ -1,4 +1,11 @@
 {
+  "meta": {
+    "homeTitle": "Benjamin Molnár — Portfolio",
+    "homeDescription": "Computer science student at TUKE. Full-stack development in React and Java, machine learning. Project portfolio.",
+    "notFoundTitle": "Page not found — Benjamin Molnár",
+    "projectTitle": "{{title}} — Benjamin Molnár",
+    "siteName": "Benjamin Molnár"
+  },
   "nav": {
     "home": "Home",
     "about": "About",

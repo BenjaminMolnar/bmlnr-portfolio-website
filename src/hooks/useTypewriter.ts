@@ -14,26 +14,25 @@ export function useTypewriter(words: string[]): string {
 
     const currentWord = words[wordIndex % words.length];
     const atFullWord = text === currentWord;
-    const atEmpty = text === '';
 
     if (atFullWord && !deleting) {
       const holdTimer = setTimeout(() => setDeleting(true), HOLD_MS);
       return () => clearTimeout(holdTimer);
     }
 
-    if (atEmpty && deleting) {
-      setDeleting(false);
-      setWordIndex((i) => (i + 1) % words.length);
-      return;
-    }
-
     const step = setTimeout(
       () => {
-        setText(
-          deleting
-            ? currentWord.slice(0, text.length - 1)
-            : currentWord.slice(0, text.length + 1),
-        );
+        if (!deleting) {
+          setText(currentWord.slice(0, text.length + 1));
+          return;
+        }
+        const next = currentWord.slice(0, text.length - 1);
+        setText(next);
+        // slovo je celé zmazané: v tom istom kroku prepni na písanie ďalšieho
+        if (next === '') {
+          setDeleting(false);
+          setWordIndex((i) => (i + 1) % words.length);
+        }
       },
       deleting ? DELETE_SPEED_MS : TYPE_SPEED_MS,
     );

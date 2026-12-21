@@ -10,6 +10,7 @@ import { Button } from '../components/ui/Button';
 import { ProjectImage } from '../components/ui/ProjectImage';
 import { Lightbox } from '../components/ui/Lightbox';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { projects, type Project } from '../data/projects';
 import styles from './ProjectDetail.module.css';
 
@@ -38,6 +39,15 @@ export function ProjectDetail() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [slug]);
+
+  // Hook musí byť nad podmieneným returnom; hodnoty sú pripravené aj pre prípad, že projekt neexistuje.
+  const projectTitle = project ? t(`projects.${project.slug}.title`) : '';
+  const projectSummary = project ? t(`projects.${project.slug}.summary`) : '';
+
+  useDocumentMeta({
+    title: projectTitle ? t('meta.projectTitle', { title: projectTitle }) : t('meta.siteName'),
+    description: projectSummary,
+  });
 
   if (!project) {
     return <Navigate to="/" replace />;

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://bmlnr.com/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url><loc>https://bmlnr.com/project/gemer-grand-slam</loc></url>
+  <url><loc>https://bmlnr.com/project/kestra-contribution</loc></url>
+  <url><loc>https://bmlnr.com/project/j-elkor</loc></url>
+  <url><loc>https://bmlnr.com/project/parkinsons-voice-biomarkers</loc></url>
+  <url><loc>https://bmlnr.com/project/parkinsons-detection-api</loc></url>
+</urlset>

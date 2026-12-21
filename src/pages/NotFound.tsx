@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Container } from '../components/layout/Container';
+import { useDocumentMeta } from '../hooks/useDocumentMeta';
 
 export function NotFound() {
   const { t } = useTranslation();
+
+  useDocumentMeta({ title: t('meta.notFoundTitle') });
 
   return (
     <Container>

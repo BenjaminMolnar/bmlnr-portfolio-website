@@ -23,13 +23,16 @@ export function MobileMenu({ open, onClose, sectionIds, activeId }: MobileMenuPr
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const isDesktop = useMediaQuery('(min-width: 768px)');
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [wasOpen, setWasOpen] = useState(open);
+
+  // keď sa menu zatvorí, zbaľ podzoznam projektov, aby nabudúce začínal zbalený.
+  // Robí sa to priamo počas vykresľovania (nie v efekte), takže nevzniká vykreslenie navyše.
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (!open) setProjectsOpen(false);
+  }
 
   useLockBodyScroll(open);
-
-  // nabudúce, keď sa menu otvorí, nech podzoznam projektov začína zbalený
-  useEffect(() => {
-    if (!open) setProjectsOpen(false);
-  }, [open]);
 
   // zatvor menu, ak sa obrazovka rozšíri nad desktopový zlom (otočenie telefónu, zväčšenie okna)
   useEffect(() => {
