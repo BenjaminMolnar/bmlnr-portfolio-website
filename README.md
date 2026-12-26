@@ -35,7 +35,7 @@ Bez kľúča stránka funguje normálne, len kontaktný formulár nepošle sprá
 | Príkaz | Čo robí |
 |---|---|
 | `npm run dev` | spustí vývojový server |
-| `npm run build` | skontroluje typy a zostaví produkčnú verziu do `dist/` |
+| `npm run build` | skontroluje typy, zostaví produkčnú verziu do `dist/` a pre každý projekt vygeneruje `dist/project/<slug>.html` s vlastnými meta tagmi |
 | `npm run preview` | lokálne spustí zostavenú verziu z `dist/` |
 | `npm run lint` | skontroluje kód linterom |
 

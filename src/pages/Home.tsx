@@ -7,7 +7,7 @@ import { Hero } from '../sections/Hero';
 import { About } from '../sections/About';
 import { Projects } from '../sections/Projects';
 import { Contact } from '../sections/Contact';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useDocumentMeta, SITE_URL } from '../hooks/useDocumentMeta';
 
 export function Home() {
   const { t } = useTranslation();
@@ -16,6 +16,7 @@ export function Home() {
   useDocumentMeta({
     title: t('meta.homeTitle'),
     description: t('meta.homeDescription'),
+    canonical: `${SITE_URL}/`,
   });
 
   useEffect(() => {

@@ -10,7 +10,7 @@ import { Button } from '../components/ui/Button';
 import { ProjectImage } from '../components/ui/ProjectImage';
 import { Lightbox } from '../components/ui/Lightbox';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { useDocumentMeta } from '../hooks/useDocumentMeta';
+import { useDocumentMeta, SITE_URL } from '../hooks/useDocumentMeta';
 import { projects, type Project } from '../data/projects';
 import styles from './ProjectDetail.module.css';
 
@@ -47,6 +47,7 @@ export function ProjectDetail() {
   useDocumentMeta({
     title: projectTitle ? t('meta.projectTitle', { title: projectTitle }) : t('meta.siteName'),
     description: projectSummary,
+    canonical: project ? `${SITE_URL}/project/${project.slug}` : undefined,
   });
 
   if (!project) {
